@@ -1,0 +1,99 @@
+import { asc, eq } from "drizzle-orm";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { z } from "zod";
+import { db } from "@/lib/db";
+import { bookingEvents, bookings, users } from "@/lib/schema";
+import { SITE } from "@/lib/site";
+import { deleteBookingAction } from "../../../actions";
+import { getAdmin } from "../../../session";
+import { fmt, StatusBadge } from "../../StatusBadge";
+import { UpdateForm } from "./UpdateForm";
+
+export default async function BookingDetail({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  if (!z.string().uuid().safeParse(id).success) notFound();
+  const me = await getAdmin();
+
+  const [b] = await db().select().from(bookings).where(eq(bookings.id, id)).limit(1);
+  if (!b) notFound();
+  const [events, staff] = await Promise.all([
+    db()
+      .select({ id: bookingEvents.id, type: bookingEvents.type, message: bookingEvents.message, createdAt: bookingEvents.createdAt, actor: users.name })
+      .from(bookingEvents)
+      .leftJoin(users, eq(users.id, bookingEvents.actorId))
+      .where(eq(bookingEvents.bookingId, id))
+      .orderBy(asc(bookingEvents.createdAt)),
+    db().select({ id: users.id, name: users.name }).from(users).where(eq(users.active, true)),
+  ]);
+  const tel = b.phone.replace(/[^\d+]/g, "");
+  const wa = tel.replace(/^\+/, "").replace(/^0/, "44");
+
+  return (
+    <>
+      <Link className="adm-back" href="/admin/bookings">← All bookings</Link>
+      <div className="adm-h">
+        <div>
+          <h1>{b.reference} <StatusBadge s={b.status} /></h1>
+          <p>Booked {fmt(b.createdAt)} · last updated {fmt(b.updatedAt)}</p>
+        </div>
+        <div className="adm-row" style={{ flex: "0 0 auto" }}>
+          <a className="adm-btn ghost" href={`tel:${tel}`}>Call</a>
+          <a className="adm-btn ghost" href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a className="adm-btn ghost" href={`mailto:${b.email}?subject=${encodeURIComponent(`Your repair ${b.reference}`)}&cc=${SITE.email}`}>Email</a>
+        </div>
+      </div>
+      <div className="adm-grid2">
+        <div className="adm-stack">
+          <div className="adm-card">
+            <h2>Customer &amp; device</h2>
+            <dl className="adm-kv">
+              <dt>Name</dt><dd>{b.customerName}</dd>
+              <dt>Email</dt><dd><a href={`mailto:${b.email}`}>{b.email}</a></dd>
+              <dt>Phone</dt><dd><a href={`tel:${tel}`}>{b.phone}</a></dd>
+              <dt>Prefers</dt><dd>{b.contactPref}</dd>
+              <dt>Device</dt><dd>{b.deviceType} · {b.brandModel}</dd>
+              <dt>Service</dt><dd>{b.serviceType}</dd>
+              <dt>Drop-off</dt><dd>{b.preferredAt ? fmt(b.preferredAt) : "Any time during opening hours"}</dd>
+              <dt>Quote</dt><dd>{b.quotedPrice ? `£${b.quotedPrice}` : "Not quoted yet"}</dd>
+            </dl>
+            <p className="adm-issue">{b.issue}</p>
+          </div>
+          <div className="adm-card">
+            <h2>Timeline</h2>
+            <ul className="adm-tl">
+              {events.map((e) => (
+                <li key={e.id} className={e.type}>
+                  <span style={{ whiteSpace: "pre-wrap" }}>{e.message}</span>
+                  <small>{fmt(e.createdAt)}{e.actor ? ` · ${e.actor}` : ""}</small>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div className="adm-stack">
+          <div className="adm-card">
+            <h2>Update booking</h2>
+            <UpdateForm
+              key={b.updatedAt.toISOString()}
+              id={b.id}
+              status={b.status}
+              quotedPrice={b.quotedPrice ?? ""}
+              assignedTo={b.assignedTo ?? ""}
+              staff={staff}
+            />
+          </div>
+          {me.role === "admin" && (
+            <div className="adm-card">
+              <h2>Danger zone</h2>
+              <form action={deleteBookingAction}>
+                <input type="hidden" name="id" value={b.id} />
+                <button className="adm-btn danger" type="submit">Delete booking permanently</button>
+              </form>
+            </div>
+          )}
+        </div>
+      </div>
+    </>
+  );
+}

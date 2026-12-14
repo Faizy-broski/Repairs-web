@@ -1,0 +1,57 @@
+import { SiteAnimations } from "@/components/anim/SiteAnimations";
+import { About } from "@/components/site/About";
+import { Contact } from "@/components/site/Contact";
+import { Faq } from "@/components/site/Faq";
+import { Footer } from "@/components/site/Footer";
+import { Header } from "@/components/site/Header";
+import { Hero } from "@/components/site/Hero";
+import { HowItWorks } from "@/components/site/HowItWorks";
+import { Preloader } from "@/components/site/Preloader";
+import { Process } from "@/components/site/Process";
+import { Reviews } from "@/components/site/Reviews";
+import { Services } from "@/components/site/Services";
+import { VideoModal } from "@/components/site/VideoModal";
+import { VideoSection } from "@/components/site/VideoSection";
+import { SITE } from "@/lib/site";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ElectronicsStore",
+  name: "FCL Tech Repair Center",
+  image: "/img/shop.jpg",
+  telephone: SITE.phone,
+  email: SITE.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "60 Goring Rd",
+    addressLocality: "Worthing",
+    postalCode: "BN12 4AD",
+    addressCountry: "GB",
+  },
+  geo: { "@type": "GeoCoordinates", latitude: 50.8134287, longitude: -0.4034987 },
+  openingHours: ["Mo-Fr 09:00-19:00", "Sa 10:00-18:00", "Su 12:00-17:00"],
+};
+
+export default function Home() {
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <Preloader />
+      <Header />
+      <main>
+        <Hero />
+        <About />
+        <Services />
+        <Process />
+        <HowItWorks />
+        <Reviews />
+        <VideoSection />
+        <Faq />
+        <Contact />
+      </main>
+      <Footer />
+      <VideoModal />
+      <SiteAnimations />
+    </>
+  );
+}

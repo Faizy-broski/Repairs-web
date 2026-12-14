@@ -1,0 +1,3 @@
+:root{--blue:#0b5cc4;--blue2:#063a8c;--sky:#e4eefb;--red:#e3121d;--ink:#111318;--muted:#5b6270;--line:#e6e9ef;--flow:linear-gradient(110deg,#063a8c,#1673e0,#3aa0ff,#0b5cc4,#063a8c)}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 var(--font-poppins),Poppins,system-ui,sans-serif;color:var(--ink)}
