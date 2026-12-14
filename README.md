@@ -1,6 +1,27 @@
-# FCL Tech Repair: website, bookings and admin
+# Repair shop website, bookings and admin (multi-brand)
 
-Next.js 15 (App Router) port of the FCL Mobile & Laptop Repairs design, with online repair booking, a staff admin panel, email notifications from `support@fcltechrepair.com`, and customer repair tracking.
+A Next.js 15 (App Router) repair-shop site with online repair booking, a staff admin panel, email notifications and customer repair tracking. One codebase serves several shops:
+
+| Brand | `NEXT_PUBLIC_BRAND` | Domain | Email |
+|---|---|---|---|
+| FCL Tech Repair Center (Worthing) | `fcl` | fcltechrepair.com | support@fcltechrepair.com |
+| Infinity Phones & Vapes (Dudley) | `infinity` | infinityrepairshop.co.uk | support@infinityrepairshop.co.uk |
+
+## Multi-brand setup
+
+```
+One GitHub repo
+ ├─ Vercel project "fcl"       NEXT_PUBLIC_BRAND=fcl       → Neon database "fcl"
+ └─ Vercel project "infinity"  NEXT_PUBLIC_BRAND=infinity  → Neon database "infinity"
+```
+
+- **Everything brand-specific is in [`lib/brands.ts`](lib/brands.ts)**: name, contact details, opening hours, social links, colours, logo, services, hero cards and stats. Logos and shop photos live in `public/brands/<id>/`.
+- Colours are CSS variables (`--p1`… `--red`, `--flow`, tints) set on `<html>` from the brand palette. The page CSS itself is shared.
+- **Separate database per shop.** Bookings, staff logins and references stay isolated, and the code needs no tenant column. Both databases can live in **one Neon project**: under Databases, create `fcl` and `infinity`, then give each Vercel project its own `DATABASE_URL`. Run `npm run db:migrate` and `npm run seed:admin` once for each database.
+- **Email:** one Mailchimp Transactional account can send for both. Add each domain under Sending Domains with its own DKIM/SPF records. The "From" address and the shop alert address default from the brand profile; override them with `MAIL_FROM` / `SHOP_NOTIFY_EMAIL` if needed.
+- **Adding another shop:** copy a profile in `lib/brands.ts`, add `public/brands/<id>/logo.png`, create a new Vercel project with `NEXT_PUBLIC_BRAND=<id>` and a new Neon database.
+
+Run a brand locally by setting `NEXT_PUBLIC_BRAND=infinity` in `.env.local`, then restart `npm run dev`.
 
 **Stack:** Next.js 15 · React 19 · GSAP + ScrollTrigger + Lenis · Neon Postgres + Drizzle ORM · Auth.js v5 (credentials) · Nodemailer over Mailchimp Transactional SMTP · React Email · Vercel
 
@@ -17,7 +38,8 @@ Next.js 15 (App Router) port of the FCL Mobile & Laptop Repairs design, with onl
 | `app/admin/*` | `/admin`: login, dashboard, bookings list/detail, staff, CSV export |
 | `lib/schema.ts` | Database tables (users, bookings, booking_events, rate_limits) |
 | `emails/*` | Email templates (confirmation, shop alert, status update) |
-| `lib/site.ts` | Business details, services, statuses: edit here |
+| `lib/brands.ts` | **Per-shop details, colours, services, copy: edit here** |
+| `lib/site.ts` | Statuses and form options (reads the active brand) |
 | `lib/content.ts` | Services, FAQ, process steps, reviews text |
 
 ## Local setup
@@ -71,6 +93,7 @@ When you change the schema later: edit `lib/schema.ts`, run `npm run db:generate
 Statuses: New → Confirmed → In progress → Awaiting parts → Ready for collection → Completed (or Cancelled).
 
 ## Still to do
+- **Infinity:** opening hours, Facebook/Instagram URLs, a real shop photo (`public/brands/infinity/shop.jpg` is a placeholder), real stats, and a WhatsApp number if they use one (all marked `TODO` in `lib/brands.ts`).
 - Replace the placeholder reviews in `lib/content.ts` with real ones.
 - Upload `public/video/how-it-works.mp4` and `public/video/explainer.mp4`. Until then the site shows a "video not added yet" modal.
-- Point the social links in `lib/content.ts` (`SOCIAL`) at the real profiles.
+- Point the social links in `lib/brands.ts` (`social`) at the real profiles for each shop.

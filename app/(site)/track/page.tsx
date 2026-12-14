@@ -10,9 +10,9 @@ export default async function TrackPage({ searchParams }: { searchParams: Promis
     <section className="contact trk">
       <div className="ellipse" style={{ transform: "none" }} />
       <div className="wrap">
-        <Link href="/" className="trk-logo" aria-label="FCL home">
+        <Link href="/" className="trk-logo" aria-label={`${SITE.short} home`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/logo.png" alt="FCL" />
+          <img src={SITE.logo} alt={SITE.short} />
         </Link>
         <div className="sec-h">
           <span className="tag">Repair Tracking</span>

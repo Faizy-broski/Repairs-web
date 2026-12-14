@@ -16,7 +16,7 @@ async function main() {
   const passwordHash = await bcrypt.hash(ADMIN_PASSWORD, 12);
   await db
     .insert(users)
-    .values({ name: ADMIN_NAME || "FCL Admin", email: ADMIN_EMAIL.toLowerCase(), passwordHash, role: "admin" })
+    .values({ name: ADMIN_NAME || "Shop Admin", email: ADMIN_EMAIL.toLowerCase(), passwordHash, role: "admin" })
     .onConflictDoUpdate({ target: users.email, set: { passwordHash, role: "admin", active: true } });
   console.log(`Admin ready: ${ADMIN_EMAIL}`);
 }

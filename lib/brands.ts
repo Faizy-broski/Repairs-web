@@ -1,0 +1,229 @@
+/**
+ * One codebase, several shops. Each Vercel project sets NEXT_PUBLIC_BRAND to pick a profile here.
+ * Everything that differs between shops (name, contact details, colours, logo, services, copy) lives in this file.
+ */
+
+export type Palette = {
+  /** primary scale (blues for FCL, reds for Infinity) */
+  p1: string; p2: string; p3: string; p4: string; p5: string; p6: string;
+  p1Rgb: string; p3Rgb: string; p6Rgb: string;
+  /** accent (highlight words, nav underline, icons) */
+  red: string; aRgb: string;
+  /** soft tint behind tags, chips */
+  sky: string;
+  /** animated button / icon gradient */
+  flow: string;
+  /** tints derived from the primary */
+  tLine: string; tOnDark: string; tOnDark2: string; tStroke: string; tStrokeHover: string;
+  tBlob1: string; tBlob2: string; tGlow: string; tBorder: string; tDot: string; tFocus: string; tHover: string;
+  glowRgb: string; shadowRgb: string; overlayRgb: string;
+  /** faint isometric phone drawing in the FAQ */
+  iso: [fill1: string, fill2: string, fill3: string, stroke: string];
+};
+
+export type ServiceCard = { title: string; text: string; icon: string };
+
+export type Brand = {
+  id: string;
+  name: string; // full trading name
+  short: string; // used in headings, footer, emails
+  refPrefix: string; // booking references, e.g. FCL-7KQ2MD
+  email: string; // public email + email "From"
+  notifyEmail: string; // where new-booking alerts go (comma-separate for several)
+  phone: string;
+  phoneHref: string;
+  whatsapp?: string;
+  street: string;
+  town: string;
+  postcode: string;
+  address: string;
+  geo?: { lat: number; lng: number };
+  mapEmbed: string;
+  mapLink: string;
+  hours: string[] | null; // null hides the hours block
+  openingHoursLd?: string[];
+  social: { name: "Facebook" | "Instagram" | "YouTube" | "LinkedIn" | "TikTok"; href: string }[];
+  logo: string;
+  logoWhite?: string; // for dark backgrounds (email header)
+  shopImage: string;
+  shopAlt: string;
+  siteUrl: string;
+  description: string;
+  colors: Palette;
+  /** options in the booking form's service dropdown */
+  services: string[];
+  /** the 6 cards in "Our Services" */
+  serviceCards: ServiceCard[];
+  heroCards: { tag: string; title: [string, string, string?]; text: string; service?: string }[];
+  footerServices: string[];
+  stats: { hero: [number, string, string][]; about: [number, string, string][] };
+};
+
+/* ---------- icons ---------- */
+const ICON = {
+  screen: '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',
+  battery: '<rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M6 11v2M10 11v2"/>',
+  water: '<path d="M12 2.7s-6 6.4-6 11.3a6 6 0 0 0 12 0c0-4.9-6-11.3-6-11.3z"/>',
+  port: '<path d="M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z"/>',
+  chip: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>',
+  bag: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/>',
+  data: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
+  gamepad: '<path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6L2 15a3 3 0 0 0 5.4 2l1.1-1.5h7l1.1 1.5A3 3 0 0 0 22 15l-.7-6.4A4 4 0 0 0 17.3 5z"/>',
+};
+
+/* ---------- FCL (Worthing) ---------- */
+const fcl: Brand = {
+  id: "fcl",
+  name: "FCL Tech Repair Center",
+  short: "FCL",
+  refPrefix: "FCL",
+  email: "support@fcltechrepair.com",
+  notifyEmail: "support@fcltechrepair.com",
+  phone: "+44 7415 618514",
+  phoneHref: "tel:+447415618514",
+  whatsapp: "https://wa.me/447415618514",
+  street: "60 Goring Rd",
+  town: "Worthing",
+  postcode: "BN12 4AD",
+  address: "60 Goring Rd, Worthing BN12 4AD, United Kingdom",
+  geo: { lat: 50.8134287, lng: -0.4034987 },
+  mapEmbed:
+    "https://maps.google.com/maps?q=FCL%20Tech%20Repair%20Center%2C%2060%20Goring%20Rd%2C%20Worthing%20BN12%204AD&ll=50.8134287,-0.4034987&z=17&output=embed",
+  mapLink:
+    "https://www.google.com/maps/place/FCL+Tech+Repair+Center+%7C+Phone+Shop+Worthing/@50.8134287,-0.4034987,17z/data=!3m1!4b1!4m6!3m5!1s0x4875a3bd5438dac3:0xb350935317fc3bd5!8m2!3d50.8134287!4d-0.4034987!16s%2Fg%2F11r_wf756x?hl=en-GB",
+  hours: ["Mon – Fri: 9:00 AM – 7:00 PM", "Saturday: 10:00 AM – 6:00 PM", "Sunday: 12:00 PM – 5:00 PM"],
+  openingHoursLd: ["Mo-Fr 09:00-19:00", "Sa 10:00-18:00", "Su 12:00-17:00"],
+  social: [
+    { name: "Facebook", href: "#top" },
+    { name: "Instagram", href: "#top" },
+    { name: "YouTube", href: "#top" },
+    { name: "LinkedIn", href: "#top" },
+  ],
+  logo: "/brands/fcl/logo.png",
+  shopImage: "/brands/fcl/shop.jpg",
+  shopAlt: "FCL shopfront at 60 Goring Road, Worthing",
+  siteUrl: "https://fcltechrepair.com",
+  description:
+    "Fast, reliable mobile phone and laptop repairs in Worthing. Screen repair, battery replacement, water damage, unlocking, buy & sell. Book online.",
+  colors: {
+    p1: "#0b5cc4", p2: "#063a8c", p3: "#1673e0", p4: "#3aa0ff", p5: "#2a86f0", p6: "#0a49a8",
+    p1Rgb: "11,92,196", p3Rgb: "22,115,224", p6Rgb: "10,73,168",
+    red: "#e3121d", aRgb: "227,18,29",
+    sky: "#e4eefb",
+    flow: "linear-gradient(110deg,#063a8c,#1673e0,#3aa0ff,#0b5cc4,#063a8c)",
+    tLine: "#cfe0f7", tOnDark: "#dbe8fb", tOnDark2: "#e3eefc", tStroke: "#d4e1f4", tStrokeHover: "#9fc0ec",
+    tBlob1: "#bcd6fa", tBlob2: "#cfe3ff", tGlow: "#cfe2fb", tBorder: "#bcd3f3", tDot: "#b9c9e2", tFocus: "#7fb4f5", tHover: "#eaf2fd",
+    glowRgb: "120,190,255", shadowRgb: "16,40,90", overlayRgb: "6,30,70",
+    iso: ["#dfe8f4", "#eef3fa", "#c9d8ec", "#5a7fae"],
+  },
+  services: [
+    "Screen Repair", "Battery Replacement", "Water Damage Repair", "Charging Port Fix",
+    "Software Issues", "Laptop Repair", "Device Unlocking", "Buy & Sell",
+  ],
+  serviceCards: [
+    { title: "Screen Repair", text: "Expert screen replacement for all phone models. Crystal clear displays restored in hours.", icon: ICON.screen },
+    { title: "Battery Replacement", text: "Restore your device’s power with genuine quality batteries and same-day service.", icon: ICON.battery },
+    { title: "Water Damage Repair", text: "Advanced water damage recovery with high success rates. Fast turnaround guaranteed.", icon: ICON.water },
+    { title: "Charging Port Fix", text: "Charging issues? We diagnose and repair all port problems efficiently.", icon: ICON.port },
+    { title: "Software Issues", text: "From crashes to slow performance, our experts solve all software problems.", icon: ICON.chip },
+    { title: "Accessories Sale", text: "Quality cases, chargers, and accessories for all major brands at great prices.", icon: ICON.bag },
+  ],
+  heroCards: [
+    { tag: "#1 Unlocking Service in Town", title: ["Device", "Unlocking"], text: "Device unlocking services at cheap prices — unlocked phones available.", service: "Device Unlocking" },
+    { tag: "#1 Repair Service in Town", title: ["Mobile &", "Laptop", "Repair"], text: "Mobile repair shop in Worthing. Laptop repair available! We repair all hardware and software issues." },
+    { tag: "Best Deals in Town", title: ["Buy", "&", "Sell"], text: "Buy and sell deals! Buy mobiles and gadgets at great prices.", service: "Buy & Sell" },
+  ],
+  footerServices: ["Mobile Repair", "Tablet Repair", "iPad Repair", "Laptop Repair", "Device Unlocking", "Buy & Sell"],
+  stats: {
+    hero: [[2, "M+", "Repairs"], [590, "K+", "Happy Clients"]],
+    about: [[2, "M+", "Devices Repaired"], [590, "K+", "Happy Customers"], [7, " days", "Open Every Week"], [99, "%", "Success Rate"]],
+  },
+};
+
+/* ---------- Infinity Phones & Vapes (Dudley) ---------- */
+const infinity: Brand = {
+  id: "infinity",
+  name: "Infinity Phones & Vapes",
+  short: "Infinity",
+  refPrefix: "INF",
+  email: "support@infinityrepairshop.co.uk",
+  notifyEmail: "support@infinityrepairshop.co.uk, infinity28dudley@gmail.com",
+  phone: "01384 310429",
+  phoneHref: "tel:+441384310429",
+  street: "28 High Street",
+  town: "Dudley",
+  postcode: "DY1 1PJ",
+  address: "28 High Street, Dudley DY1 1PJ, United Kingdom",
+  mapEmbed: "https://maps.google.com/maps?q=Infinity%20Phones%2C%2028%20High%20Street%2C%20Dudley%20DY1%201PJ&z=17&output=embed",
+  mapLink: "https://www.google.com/maps/search/?api=1&query=Infinity+Phones+28+High+Street+Dudley+DY1+1PJ",
+  hours: null, // TODO: add opening hours, e.g. ["Mon – Sat: 9:00 AM – 6:00 PM", "Sunday: 10:00 AM – 4:00 PM"]
+  social: [
+    { name: "Facebook", href: "#top" }, // TODO: Facebook page URL
+    { name: "Instagram", href: "#top" }, // TODO: Instagram page URL
+  ],
+  logo: "/brands/infinity/logo.png",
+  logoWhite: "/brands/infinity/logo-white.png",
+  shopImage: "/brands/infinity/shop.jpg", // TODO: replace with a photo of the Dudley shop
+  shopAlt: "Infinity Phones repair bench, 28 High Street, Dudley",
+  siteUrl: "https://infinityrepairshop.co.uk",
+  description:
+    "Phone, tablet, laptop, MacBook and games console repairs in Dudley. Cracked screens, batteries, water damage, data recovery, unlocking, buy & sell. Book online.",
+  colors: {
+    p1: "#d0001b", p2: "#16161a", p3: "#e8102a", p4: "#ff4d5e", p5: "#b30018", p6: "#7a0012",
+    p1Rgb: "208,0,27", p3Rgb: "232,16,42", p6Rgb: "122,0,18",
+    red: "#e8102a", aRgb: "232,16,42",
+    sky: "#fdebed",
+    flow: "linear-gradient(110deg,#7a0012,#e8102a,#ff4d5e,#d0001b,#7a0012)",
+    tLine: "#f6cdd2", tOnDark: "#f5d5d9", tOnDark2: "#fbe3e6", tStroke: "#f1d4d8", tStrokeHover: "#e89aa4",
+    tBlob1: "#f8c4cb", tBlob2: "#e9e9ee", tGlow: "#f9d3d8", tBorder: "#f0b8c0", tDot: "#e3b5bb", tFocus: "#ff8a96", tHover: "#fdecee",
+    glowRgb: "255,90,110", shadowRgb: "40,12,16", overlayRgb: "30,4,8",
+    iso: ["#f1dfe1", "#f7eff0", "#e6c9cd", "#a8545e"],
+  },
+  services: [
+    "Cracked Screen Repair", "Battery Replacement", "Water Damage Restoration", "Charging Port Repair",
+    "Data Recovery", "Camera Repair", "Back Glass Replacement", "Headphone Jack Repair",
+    "Tablet & iPad Repair", "Laptop Screen Repair", "Laptop Repair", "MacBook Repair", "PC Repair",
+    "Gaming Console Repair", "Device Health Diagnostics & Optimisation", "Phone & Tablet Unlocking",
+    "Buying & Selling Mobiles", "Phone Covers & Accessories", "Other",
+  ],
+  serviceCards: [
+    { title: "Cracked Screen Repair", text: "Shattered or unresponsive display? We replace screens for all major phone and tablet models, often the same day.", icon: ICON.screen },
+    { title: "Battery Replacement", text: "Phone dying by lunchtime? Get all-day power back with a quality replacement battery fitted while you wait.", icon: ICON.battery },
+    { title: "Water Damage Restoration", text: "Dropped it in water? Bring it in fast. We clean, dry and repair liquid-damaged devices.", icon: ICON.water },
+    { title: "Charging Port Repair", text: "Loose cable or no charge? We clean or replace charging ports, headphone jacks and cameras.", icon: ICON.port },
+    { title: "Data Recovery", text: "Photos, contacts and files recovered from damaged or dead phones, laptops and PCs wherever possible.", icon: ICON.data },
+    { title: "Laptop, PC & Console Repair", text: "MacBooks, laptops, PCs and gaming consoles: screens, keyboards, overheating, HDMI ports and more.", icon: ICON.gamepad },
+  ],
+  heroCards: [
+    { tag: "Phones & Tablets", title: ["Device", "Unlocking"], text: "Phone and tablet unlocking services at great prices — unlocked phones available.", service: "Phone & Tablet Unlocking" },
+    { tag: "#1 Repair Shop in Dudley", title: ["Mobile &", "Laptop", "Repair"], text: "Phone, tablet, MacBook, PC and games console repairs on Dudley High Street. Hardware and software." },
+    { tag: "Best Deals in Town", title: ["Buy", "&", "Sell"], text: "Buy and sell mobiles, plus covers, accessories and souvenirs at great prices.", service: "Buying & Selling Mobiles" },
+  ],
+  footerServices: ["Screen Repair", "Battery Replacement", "Tablet & iPad Repair", "MacBook & Laptop Repair", "Console Repair", "Buy & Sell"],
+  // TODO: add real figures from the shop (e.g. [5, "K+", "Devices Repaired"]). An empty list hides the stats row.
+  stats: {
+    hero: [[20, "+", "Repair Services"]],
+    about: [],
+  },
+};
+
+export const BRANDS: Record<string, Brand> = { fcl, infinity };
+
+export const BRAND: Brand = BRANDS[process.env.NEXT_PUBLIC_BRAND || "fcl"] ?? fcl;
+
+/** CSS custom properties for the active brand, set on <html>. */
+export function brandCssVars(b: Brand = BRAND): Record<string, string> {
+  const c = b.colors;
+  return {
+    "--p1": c.p1, "--p2": c.p2, "--p3": c.p3, "--p4": c.p4, "--p5": c.p5, "--p6": c.p6,
+    "--blue": c.p1, "--blue2": c.p2,
+    "--p1-rgb": c.p1Rgb, "--p3-rgb": c.p3Rgb, "--p6-rgb": c.p6Rgb, "--a-rgb": c.aRgb,
+    "--red": c.red, "--sky": c.sky, "--flow": c.flow,
+    "--ink": "#111318", "--muted": "#5b6270", "--line": "#e6e9ef",
+    "--t-line": c.tLine, "--t-ondark": c.tOnDark, "--t-ondark2": c.tOnDark2, "--t-stroke": c.tStroke,
+    "--t-stroke-hover": c.tStrokeHover, "--t-blob1": c.tBlob1, "--t-blob2": c.tBlob2, "--t-glow": c.tGlow,
+    "--t-border": c.tBorder, "--t-dot": c.tDot, "--t-focus": c.tFocus, "--t-hover": c.tHover,
+    "--glow-rgb": c.glowRgb, "--shadow-rgb": c.shadowRgb, "--overlay-rgb": c.overlayRgb,
+    "--iso1": c.iso[0], "--iso2": c.iso[1], "--iso3": c.iso[2], "--iso-stroke": c.iso[3],
+  };
+}

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { W } from "@/components/anim/Split";
+import { BRAND } from "@/lib/brands";
 import { ArrowUpRight } from "./Icon";
 import { hasVid, openVideoModal } from "./video";
 
@@ -54,7 +55,7 @@ export function HowItWorks() {
             <p>We inspect your device and run a full diagnostic to find the real problem.</p>
           </div>
           <div className="ben">
-            <h3 className="split"><W>Benefits of working with</W> <span className="blu"><W>FCL</W></span></h3>
+            <h3 className="split"><W>Benefits of working with</W> <span className="blu"><W>{BRAND.short}</W></span></h3>
             <ul>
               <li>Understand the exact issue affecting your device</li>
               <li>Identify the most effective repair solution</li>

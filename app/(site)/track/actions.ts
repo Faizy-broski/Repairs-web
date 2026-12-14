@@ -5,7 +5,7 @@ import { headers } from "next/headers";
 import { db } from "@/lib/db";
 import { rateLimit } from "@/lib/rate-limit";
 import { bookingEvents, bookings } from "@/lib/schema";
-import { STATUS_LABEL, STATUS_MESSAGE, type BookingStatus } from "@/lib/site";
+import { SITE, STATUS_LABEL, STATUS_MESSAGE, type BookingStatus } from "@/lib/site";
 import { trackSchema } from "@/lib/validators";
 
 export type TrackResult =
@@ -25,7 +25,7 @@ export type TrackResult =
 
 export async function trackAction(_: TrackResult, form: FormData): Promise<TrackResult> {
   const parsed = trackSchema.safeParse({ reference: form.get("reference"), email: form.get("email") });
-  if (!parsed.success) return { error: "Enter your booking reference (e.g. FCL-AB12CD) and the email you booked with." };
+  if (!parsed.success) return { error: `Enter your booking reference (e.g. ${SITE.refPrefix}-AB12CD) and the email you booked with.` };
 
   const ip = ((await headers()).get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
   if (!(await rateLimit(`track:${ip}`, 20, 60 * 15))) return { error: "Too many attempts. Please try again in a few minutes." };

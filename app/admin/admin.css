@@ -5,7 +5,7 @@
 .adm-logo{display:flex;align-items:center;gap:10px;padding:4px 10px 22px}.adm-logo img{width:110px}
 .adm-logo small{font-size:11px;font-weight:600;color:var(--blue2);background:var(--sky);padding:3px 10px;border-radius:99px}
 .adm-nav a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;font-weight:500;font-size:14px;color:#3a404b;transition:background .2s,color .2s}
-.adm-nav a:hover{background:#f3f6fb}.adm-nav a.on{background:var(--flow);background-size:300% 100%;animation:adm-flow 5s linear infinite;color:#fff;box-shadow:0 8px 18px rgba(10,73,168,.25)}
+.adm-nav a:hover{background:#f3f6fb}.adm-nav a.on{background:var(--flow);background-size:300% 100%;animation:adm-flow 5s linear infinite;color:#fff;box-shadow:0 8px 18px rgba(var(--p6-rgb),.25)}
 .adm-nav svg{width:18px;height:18px}
 .adm-me{margin-top:auto;border-top:1px solid var(--line);padding:16px 10px 0;font-size:13px}
 .adm-me b{display:block;font-weight:600}.adm-me small{color:var(--muted)}
@@ -14,12 +14,12 @@
 .adm-main{padding:32px clamp(16px,3vw,40px);min-width:0}
 .adm-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
 .adm-h h1{font-size:28px;font-weight:600;margin:0;line-height:1.2}.adm-h p{margin:4px 0 0;color:var(--muted);font-size:14px}
-.adm-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(16,40,90,.05)}
+.adm-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(var(--shadow-rgb),.05)}
 .adm-card h2{font-size:17px;font-weight:600;margin:0 0 16px}
 .adm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-bottom:22px}
 .adm-stat{position:relative;overflow:hidden}.adm-stat small{color:var(--muted);font-size:13px;font-weight:500}
 .adm-stat b{display:block;font-size:32px;font-weight:600;line-height:1.2;margin-top:4px}
-.adm-stat.hl{background:var(--flow);background-size:300% 100%;animation:adm-flow 6s linear infinite;color:#fff;border:0}.adm-stat.hl small{color:#dbe8fb}
+.adm-stat.hl{background:var(--flow);background-size:300% 100%;animation:adm-flow 6s linear infinite;color:#fff;border:0}.adm-stat.hl small{color:var(--t-ondark)}
 .adm-grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
 .adm-table{width:100%;border-collapse:collapse;font-size:14px}
 .adm-table th{text-align:left;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -34,9 +34,9 @@
 .badge.ready{background:#dcf7e6;color:#127a3a}.badge.completed{background:#eef0f3;color:#3a404b}.badge.cancelled{background:#f3f4f6;color:#8a909b;text-decoration:line-through}
 .adm-filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .adm input,.adm select,.adm textarea{font:inherit;font-size:14px;border:1.5px solid var(--line);border-radius:10px;padding:10px 13px;background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
-.adm input:focus,.adm select:focus,.adm textarea:focus{outline:0;border-color:#7fb4f5;box-shadow:0 0 0 4px rgba(22,115,224,.12)}
+.adm input:focus,.adm select:focus,.adm textarea:focus{outline:0;border-color:var(--t-focus);box-shadow:0 0 0 4px rgba(var(--p3-rgb),.12)}
 .adm textarea{width:100%;min-height:90px;resize:vertical}
-.adm-btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;background:var(--flow);background-size:300% 100%;animation:adm-flow 5s linear infinite;color:#fff;box-shadow:0 6px 14px rgba(10,73,168,.25)}
+.adm-btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;background:var(--flow);background-size:300% 100%;animation:adm-flow 5s linear infinite;color:#fff;box-shadow:0 6px 14px rgba(var(--p6-rgb),.25)}
 .adm-btn:disabled{opacity:.6;cursor:progress}
 .adm-btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none;animation:none}
 .adm-btn.ghost:hover{border-color:var(--blue);color:var(--blue)}
@@ -66,13 +66,13 @@
 
 /* login */
 .login{min-height:100vh;display:grid;place-items:center;padding:20px;background:#fff;position:relative;overflow:hidden;isolation:isolate}
-.login::before{content:"";position:absolute;left:-40%;right:-40%;top:45%;bottom:-80%;border-radius:50%;background:linear-gradient(120deg,#063a8c,#0b5cc4,#2a86f0,#0a49a8,#1673e0,#063a8c);background-size:300% 300%;animation:adm-flow 12s linear infinite;z-index:-1}
-.login-card{width:min(420px,100%);background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:26px;padding:36px 32px;box-shadow:0 30px 60px rgba(16,40,90,.18)}
+.login::before{content:"";position:absolute;left:-40%;right:-40%;top:45%;bottom:-80%;border-radius:50%;background:linear-gradient(120deg,var(--p2),var(--p1),var(--p5),var(--p6),var(--p3),var(--p2));background-size:300% 300%;animation:adm-flow 12s linear infinite;z-index:-1}
+.login-card{width:min(420px,100%);background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:26px;padding:36px 32px;box-shadow:0 30px 60px rgba(var(--shadow-rgb),.18)}
 .login-card img{width:150px;margin:0 auto 10px;display:block}
 .login-card h1{font-size:22px;font-weight:600;text-align:center;margin:0 0 4px}
 .login-card p{text-align:center;color:var(--muted);font-size:14px;margin:0 0 24px}
 .login-card label{display:block;font-size:13px;font-weight:500;margin-bottom:6px;color:#3a404b}
 .login-card input{width:100%;font:inherit;font-size:15px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px}
-.login-card input:focus{outline:0;border-color:#7fb4f5;box-shadow:0 0 0 4px rgba(22,115,224,.12)}
+.login-card input:focus{outline:0;border-color:var(--t-focus);box-shadow:0 0 0 4px rgba(var(--p3-rgb),.12)}
 .login-card button{width:100%;justify-content:center;padding:13px;border-radius:99px;font-size:15px;margin-top:4px}
 .login-err{background:#ffe8ea;color:#c10f19;font-size:13px;border-radius:10px;padding:10px 12px;margin-bottom:14px}

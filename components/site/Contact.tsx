@@ -19,22 +19,33 @@ export function Contact() {
             <div className="ci"><span className="ib"><PhoneSvg /></span><div><small>Phone</small><a href={SITE.phoneHref}><b>{SITE.phone}</b></a></div></div>
             <div className="ci"><span className="ib"><MailSvg /></span><div><small>Email</small><a href={`mailto:${SITE.email}`}><b>{SITE.email}</b></a></div></div>
             <div className="ci"><span className="ib"><PinSvg /></span><div><small>Location</small><b>{SITE.address}</b></div></div>
-            <div className="ci">
-              <span className="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg></span>
-              <div><small>Hours</small><b>Mon – Fri: 9:00 AM – 7:00 PM<br />Saturday: 10:00 AM – 6:00 PM<br />Sunday: 12:00 PM – 5:00 PM</b></div>
-            </div>
+            {SITE.hours && (
+              <div className="ci">
+                <span className="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg></span>
+                <div><small>Hours</small><b>{SITE.hours.map((h, i) => <span key={h}>{i > 0 && <br />}{h}</span>)}</b></div>
+              </div>
+            )}
             <div className="urg">
               <h4>Need Urgent Help?</h4>
-              <p>Chat with us on WhatsApp for immediate assistance and quick quotes.</p>
-              <a className="wbtn" href={SITE.whatsapp} target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z" /></svg>Start WhatsApp Chat
-              </a>
+              {SITE.whatsapp ? (
+                <>
+                  <p>Chat with us on WhatsApp for immediate assistance and quick quotes.</p>
+                  <a className="wbtn" href={SITE.whatsapp} target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z" /></svg>Start WhatsApp Chat
+                  </a>
+                </>
+              ) : (
+                <>
+                  <p>Give us a call for immediate assistance and quick quotes, or just walk in.</p>
+                  <a className="wbtn" href={SITE.phoneHref}><PhoneSvg />Call {SITE.phone}</a>
+                </>
+              )}
             </div>
           </div>
           <div>
             <div className="map" id="map">
-              <iframe loading="lazy" title="FCL Tech Repair Center on Google Maps" referrerPolicy="no-referrer-when-downgrade" src={SITE.mapEmbed} />
-              <div className="mlab"><b>FCL Tech Repair Center</b>60 Goring Rd, Worthing BN12 4AD<br /><a href={SITE.mapLink} target="_blank" rel="noopener noreferrer">Open in Google Maps →</a></div>
+              <iframe loading="lazy" title={`${SITE.name} on Google Maps`} referrerPolicy="no-referrer-when-downgrade" src={SITE.mapEmbed} />
+              <div className="mlab"><b>{SITE.name}</b>{SITE.street}, {SITE.town} {SITE.postcode}<br /><a href={SITE.mapLink} target="_blank" rel="noopener noreferrer">Open in Google Maps →</a></div>
             </div>
             <BookingForm />
           </div>

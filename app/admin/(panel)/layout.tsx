@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brands";
 import { logoutAction } from "../actions";
 import { getAdmin } from "../session";
 import { AdminNav } from "./AdminNav";
@@ -11,7 +12,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       <aside className="adm-side">
         <a className="adm-logo" href="/admin">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/logo.png" alt="FCL" />
+          <img src={BRAND.logo} alt={BRAND.short} />
           <small>Admin</small>
         </a>
         <AdminNav isAdmin={me.role === "admin"} />

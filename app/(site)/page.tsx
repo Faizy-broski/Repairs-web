@@ -17,19 +17,22 @@ import { SITE } from "@/lib/site";
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ElectronicsStore",
-  name: "FCL Tech Repair Center",
-  image: "/img/shop.jpg",
+  name: SITE.name,
+  image: SITE.shopImage,
+  logo: SITE.logo,
+  url: SITE.siteUrl,
   telephone: SITE.phone,
   email: SITE.email,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "60 Goring Rd",
-    addressLocality: "Worthing",
-    postalCode: "BN12 4AD",
+    streetAddress: SITE.street,
+    addressLocality: SITE.town,
+    postalCode: SITE.postcode,
     addressCountry: "GB",
   },
-  geo: { "@type": "GeoCoordinates", latitude: 50.8134287, longitude: -0.4034987 },
-  openingHours: ["Mo-Fr 09:00-19:00", "Sa 10:00-18:00", "Su 12:00-17:00"],
+  ...(SITE.geo ? { geo: { "@type": "GeoCoordinates", latitude: SITE.geo.lat, longitude: SITE.geo.lng } } : {}),
+  ...(SITE.openingHoursLd ? { openingHours: SITE.openingHoursLd } : {}),
+  makesOffer: SITE.services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s } })),
 };
 
 export default function Home() {

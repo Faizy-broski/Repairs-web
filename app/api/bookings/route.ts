@@ -7,6 +7,7 @@ import { sendMail, SHOP_EMAIL } from "@/lib/mailer";
 import { rateLimit } from "@/lib/rate-limit";
 import { newReference } from "@/lib/reference";
 import { bookingEvents, bookings } from "@/lib/schema";
+import { SITE } from "@/lib/site";
 import { bookingSchema } from "@/lib/validators";
 
 export const runtime = "nodejs";
@@ -17,7 +18,7 @@ export async function POST(req: NextRequest) {
   if (!parsed.success) {
     // Honeypot filled → pretend success so bots learn nothing.
     if (body && typeof body.company === "string" && body.company.length > 0) {
-      return NextResponse.json({ reference: "FCL-000000" });
+      return NextResponse.json({ reference: `${SITE.refPrefix}-000000` });
     }
     const fields: Record<string, string[]> = {};
     for (const issue of parsed.error.issues) {
@@ -31,7 +32,7 @@ export async function POST(req: NextRequest) {
   const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
   try {
     if (!(await rateLimit(`booking:${ip}`, 5, 60 * 60))) {
-      return NextResponse.json({ error: "Too many bookings from your connection. Please call us on +44 7415 618514." }, { status: 429 });
+      return NextResponse.json({ error: `Too many bookings from your connection. Please call us on ${SITE.phone}.` }, { status: 429 });
     }
   } catch (e) {
     console.error("[bookings] rate limit check failed", e);
@@ -60,7 +61,7 @@ export async function POST(req: NextRequest) {
       const code = (e as { code?: string; cause?: { code?: string } })?.cause?.code ?? (e as { code?: string })?.code;
       if (code !== "23505") {
         console.error("[bookings] insert failed", e);
-        return NextResponse.json({ error: "We couldn't save your booking. Please call us on +44 7415 618514." }, { status: 500 });
+        return NextResponse.json({ error: `We couldn't save your booking. Please call us on ${SITE.phone}.` }, { status: 500 });
       }
     }
   }
@@ -73,7 +74,7 @@ export async function POST(req: NextRequest) {
   const results = await Promise.allSettled([
     sendMail({
       to: d.email,
-      subject: `Booking ${row.reference} received — FCL Tech Repair`,
+      subject: `Booking ${row.reference} received — ${SITE.name}`,
       react: createElement(BookingReceived, { b: emailData }),
     }),
     sendMail({

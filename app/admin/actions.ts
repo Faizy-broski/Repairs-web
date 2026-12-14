@@ -11,7 +11,7 @@ import StatusUpdate from "@/emails/StatusUpdate";
 import { db } from "@/lib/db";
 import { sendMail } from "@/lib/mailer";
 import { bookingEvents, bookings, users } from "@/lib/schema";
-import { STATUS_LABEL } from "@/lib/site";
+import { SITE, STATUS_LABEL } from "@/lib/site";
 import { statusSchema } from "@/lib/validators";
 
 export type ActionState = { ok?: string; error?: string } | undefined;
@@ -87,7 +87,7 @@ export async function updateBookingAction(_: ActionState, form: FormData): Promi
     try {
       const r = await sendMail({
         to: b.email,
-        subject: `${b.reference}: ${STATUS_LABEL[status]} — FCL Tech Repair`,
+        subject: `${b.reference}: ${STATUS_LABEL[status]} — ${SITE.name}`,
         react: createElement(StatusUpdate, { reference: b.reference, customerName: b.customerName, status, note, quotedPrice: newPrice }),
       });
       if (r.ok) {

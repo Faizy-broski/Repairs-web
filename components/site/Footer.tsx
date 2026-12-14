@@ -11,9 +11,9 @@ export function Footer() {
       <svg className="fcirc" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
           <linearGradient id="pg2">
-            <stop offset="0" stopColor="#1673e0" stopOpacity="0" />
-            <stop offset=".7" stopColor="#1673e0" />
-            <stop offset="1" stopColor="#e3121d" />
+            <stop offset="0" style={{ stopColor: "var(--p3)", stopOpacity: 0 }} />
+            <stop offset=".7" style={{ stopColor: "var(--p3)" }} />
+            <stop offset="1" style={{ stopColor: "var(--red)" }} />
           </linearGradient>
         </defs>
         <g id="ftraces"><Traces data={FOOTER_TRACES} delayStep={0.7} baseDur={4} blink /></g>
@@ -25,14 +25,14 @@ export function Footer() {
         <div className="fg">
           <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <a className="flogo" href="#top"><img src="/img/logo.png" alt="FCL" /></a>
-            <p>FCL provides expert mobile repair, including screen repairs and battery replacements. Your devices are in perfect condition with exceptional service.</p>
+            <a className="flogo" href="#top"><img src={SITE.logo} alt={SITE.short} /></a>
+            <p>{SITE.short} provides expert phone, tablet and laptop repairs in {SITE.town}, including screen repairs and battery replacements. Your devices are in perfect condition with exceptional service.</p>
             <div className="fs" id="fsoc"><SocialLinks /></div>
           </div>
           <div>
             <h4>Services</h4>
             <ul>
-              {["Mobile Repair", "Tablet Repair", "iPad Repair", "Laptop Repair", "Device Unlocking", "Buy & Sell"].map((s) => (
+              {SITE.footerServices.map((s) => (
                 <li key={s}><a href="#services">{s}</a></li>
               ))}
             </ul>
@@ -58,7 +58,7 @@ export function Footer() {
           </div>
         </div>
         <div className="fb">
-          <span>© {new Date().getFullYear()} FCL. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</span>
           <div><a href="#top">Privacy Policy</a><a href="#top">Terms of Service</a></div>
         </div>
       </div>

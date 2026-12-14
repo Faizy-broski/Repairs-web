@@ -1,7 +1,9 @@
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import { W } from "@/components/anim/Split";
+import { BRAND } from "@/lib/brands";
 import { ArrowUpRight } from "./Icon";
 
+const CARD_IMG = ["/img/card-unlock.jpg", "/img/card-repair.jpg", "/img/card-deals.jpg"];
 const bg = (u: string) => ({ "--img": `url(${u})` }) as CSSProperties;
 
 export function Hero() {
@@ -14,11 +16,16 @@ export function Hero() {
             <h1 id="htitle" className="split"><W>All-in-One Place for Mobile Sales and Repairs</W></h1>
             <p className="lead ha">Fast, reliable, and expert mobile repairs. From cracked screens to battery replacements, we restore your tech to factory fresh.</p>
             <a className="btn mag ha" href="#contact">Book Now <ArrowUpRight /></a>
-            <div className="hstats ha">
-              <div><b><span data-count="2">0</span>M+</b><small>Repairs</small></div>
-              <i />
-              <div><b><span data-count="590">0</span>K+</b><small>Happy Clients</small></div>
-            </div>
+            {BRAND.stats.hero.length > 0 && (
+              <div className="hstats ha">
+                {BRAND.stats.hero.map(([n, suffix, label], i) => (
+                  <Fragment key={label}>
+                    {i > 0 && <i />}
+                    <div><b><span data-count={n}>0</span>{suffix}</b><small>{label}</small></div>
+                  </Fragment>
+                ))}
+              </div>
+            )}
           </div>
           <div className="pwrap" id="pwrap">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -29,24 +36,22 @@ export function Hero() {
           </div>
         </div>
         <div className="cards" id="hcards">
-          <div className="card" style={bg("/img/card-unlock.jpg")}>
-            <span className="tag">#1 Unlocking Service in Town</span>
-            <h3 className="split"><W>Device</W> <span className="red"><W>Unlocking</W></span></h3>
-            <p>Device unlocking services at cheap prices — unlocked phones available.</p>
-            <a className="btn" href="#contact">Book Now <ArrowUpRight /></a>
-          </div>
-          <div className="card mid" style={bg("/img/card-repair.jpg")}>
-            <span className="tag">#1 Repair Service in Town</span>
-            <h3 className="split"><W>Mobile &amp;</W><br /><span className="red"><W>Laptop</W></span> <W>Repair</W></h3>
-            <p>Mobile repair shop in Worthing. Laptop repair available! We repair all hardware and software issues.</p>
-            <a className="btn" href="#contact">Book Now <ArrowUpRight /></a>
-          </div>
-          <div className="card" style={bg("/img/card-deals.jpg")}>
-            <span className="tag">Best Deals in Town</span>
-            <h3 className="split"><W>Buy</W> <span className="red"><W>&amp;</W></span> <W>Sell</W></h3>
-            <p>Buy and sell deals! Buy mobiles and gadgets at great prices.</p>
-            <a className="btn" href="#contact">Book Now <ArrowUpRight /></a>
-          </div>
+          {BRAND.heroCards.map((c, i) => {
+            const [a, red, b] = c.title;
+            return (
+              <div className={`card${i === 1 ? " mid" : ""}`} style={bg(CARD_IMG[i])} key={c.tag}>
+                <span className="tag">{c.tag}</span>
+                <h3 className="split">
+                  <W>{a}</W>
+                  {i === 1 ? <br /> : " "}
+                  <span className="red"><W>{red}</W></span>
+                  {b ? <> <W>{b}</W></> : null}
+                </h3>
+                <p>{c.text}</p>
+                <a className="btn" href="#contact" data-service={c.service}>Book Now <ArrowUpRight /></a>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

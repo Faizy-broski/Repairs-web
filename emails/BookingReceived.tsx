@@ -1,4 +1,5 @@
 import { Button, Text } from "@react-email/components";
+import { BRAND } from "@/lib/brands";
 import { Layout, s, siteUrl } from "./Layout";
 
 export type BookingEmailData = {
@@ -20,7 +21,7 @@ export const fmtDate = (d: Date | null) =>
 export default function BookingReceived({ b }: { b: BookingEmailData }) {
   const first = b.customerName.split(" ")[0];
   return (
-    <Layout preview={`Booking ${b.reference} received — FCL Tech Repair`}>
+    <Layout preview={`Booking ${b.reference} received — ${BRAND.name}`}>
       <Text style={s.h1}>Thanks, {first}! We&apos;ve got your booking.</Text>
       <Text style={s.p}>Your repair request has been received. One of our technicians will contact you by {b.contactPref.toLowerCase()} to confirm the details and give you a quote.</Text>
       <Text style={s.label}>Your booking reference</Text>
@@ -34,7 +35,7 @@ export default function BookingReceived({ b }: { b: BookingEmailData }) {
       <Text style={s.label}>Issue</Text>
       <Text style={{ ...s.value, whiteSpace: "pre-wrap" as const }}>{b.issue}</Text>
       <Button href={`${siteUrl()}/track?ref=${b.reference}`} style={s.btn}>Track your repair</Button>
-      <Text style={{ ...s.p, marginTop: "20px" }}>Need it sooner? Call or WhatsApp us on +44 7415 618514.</Text>
+      <Text style={{ ...s.p, marginTop: "20px" }}>Need it sooner? {BRAND.whatsapp ? "Call or WhatsApp" : "Call"} us on {BRAND.phone}.</Text>
     </Layout>
   );
 }

@@ -29,7 +29,7 @@ export function Header() {
       <div className="top">
         <div className="wrap">
           <span className="hide"><MailSvg />{SITE.email}</span>
-          <span><PhoneSvg />{SITE.phone}</span>
+          <a href={SITE.phoneHref} style={{ display: "flex", alignItems: "center", gap: 7 }}><PhoneSvg />{SITE.phone}</a>
           <div className="soc" id="soc"><SocialLinks /></div>
         </div>
       </div>
@@ -41,10 +41,10 @@ export function Header() {
             <a href="#reviews">Reviews</a>
             <a href="#contact">Contact</a>
           </nav>
-          <a className="notch" href="#top" aria-label="FCL home">
+          <a className="notch" href="#top" aria-label={`${SITE.short} home`}>
             <svg viewBox="0 0 280 80" preserveAspectRatio="none"><path d="M0 0H280C258 0 252 6 246 26L236 60C232 73 224 80 210 80H70C56 80 48 73 44 60L34 26C28 6 22 0 0 0Z" fill="#fff" /></svg>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/logo.png" alt="FCL" />
+            <img src={SITE.logo} alt={SITE.short} />
           </a>
           <a className="btn mag" href="#contact">Book Now <ArrowUpRight /></a>
           <button className="burger" id="burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>

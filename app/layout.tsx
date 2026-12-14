@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
+import type { CSSProperties } from "react";
+import { BRAND, brandCssVars } from "@/lib/brands";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -9,20 +11,19 @@ const poppins = Poppins({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://fcltechrepair.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || BRAND.siteUrl;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "FCL Mobile and Laptop Repairs | Phone Shop Worthing",
-    template: "%s | FCL Tech Repair",
+    default: `${BRAND.name} | Phone & Laptop Repairs ${BRAND.town}`,
+    template: `%s | ${BRAND.name}`,
   },
-  description:
-    "Fast, reliable mobile phone and laptop repairs in Worthing. Screen repair, battery replacement, water damage, unlocking, buy & sell. Book online.",
-  icons: { icon: "/img/logo.png" },
+  description: BRAND.description,
+  icons: { icon: BRAND.logo },
   openGraph: {
-    title: "FCL Mobile and Laptop Repairs",
-    description: "Expert phone, tablet and laptop repairs at 60 Goring Rd, Worthing.",
+    title: BRAND.name,
+    description: BRAND.description,
     images: ["/img/hero-bg.jpg"],
     type: "website",
   },
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={poppins.variable}>
+    <html lang="en" className={poppins.variable} style={brandCssVars() as CSSProperties} data-brand={BRAND.id}>
       <body>{children}</body>
     </html>
   );

@@ -2,6 +2,7 @@ import "server-only";
 import { render } from "@react-email/render";
 import nodemailer, { type Transporter } from "nodemailer";
 import type { ReactElement } from "react";
+import { BRAND } from "./brands";
 
 let transporter: Transporter | null = null;
 
@@ -19,8 +20,8 @@ function getTransporter() {
   return transporter;
 }
 
-export const MAIL_FROM = () => process.env.MAIL_FROM || "FCL Tech Repair <support@fcltechrepair.com>";
-export const SHOP_EMAIL = () => process.env.SHOP_NOTIFY_EMAIL || "support@fcltechrepair.com";
+export const MAIL_FROM = () => process.env.MAIL_FROM || `${BRAND.name} <${BRAND.email}>`;
+export const SHOP_EMAIL = () => process.env.SHOP_NOTIFY_EMAIL || BRAND.notifyEmail;
 
 export async function sendMail(opts: { to: string; subject: string; react: ReactElement; replyTo?: string }) {
   const t = getTransporter();

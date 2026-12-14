@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { CONTACT_PREFS, DEVICE_TYPES, SERVICE_TYPES } from "@/lib/site";
+import { CONTACT_PREFS, DEVICE_TYPES, SERVICE_TYPES, SITE } from "@/lib/site";
 
 type State =
   | { kind: "idle" }
@@ -37,14 +37,14 @@ export function BookingForm() {
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setState({ kind: "error", message: json.error || "Something went wrong. Please call or WhatsApp us.", fields: json.fields });
+        setState({ kind: "error", message: json.error || `Something went wrong. Please call us on ${SITE.phone}.`, fields: json.fields });
         return;
       }
       setState({ kind: "ok", reference: json.reference, name: data.name, email: data.email });
       formRef.current?.reset();
       setService("");
     } catch {
-      setState({ kind: "error", message: "Network error. Please try again, or call us on +44 7415 618514." });
+      setState({ kind: "error", message: `Network error. Please try again, or call us on ${SITE.phone}.` });
     }
   }
 

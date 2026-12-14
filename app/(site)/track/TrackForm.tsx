@@ -1,6 +1,6 @@
 "use client";
 import { useActionState } from "react";
-import { STATUSES } from "@/lib/site";
+import { STATUSES, SITE } from "@/lib/site";
 import { trackAction } from "./actions";
 
 const FLOW = STATUSES.filter((s) => s !== "cancelled");
@@ -13,7 +13,7 @@ export function TrackForm({ initialRef }: { initialRef: string }) {
     <>
       <form className="form trk-form" action={action}>
         <div className="fr">
-          <input name="reference" placeholder="Booking reference (FCL-XXXXXX)" defaultValue={initialRef} required aria-label="Booking reference" style={{ textTransform: "uppercase" }} />
+          <input name="reference" placeholder={`Booking reference (${SITE.refPrefix}-XXXXXX)`} defaultValue={initialRef} required aria-label="Booking reference" style={{ textTransform: "uppercase" }} />
           <input name="email" type="email" placeholder="Email used to book" required aria-label="Email" />
         </div>
         <button className="send" type="submit" disabled={pending}>{pending ? "Checking…" : "Track Repair"}</button>

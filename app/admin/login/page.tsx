@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brands";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { LoginForm } from "./LoginForm";
@@ -19,9 +20,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
     <div className="login">
       <div className="login-card">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/img/logo.png" alt="FCL" />
+        <img src={BRAND.logo} alt={BRAND.short} />
         <h1>Staff sign in</h1>
-        <p>Manage repair bookings for FCL Tech Repair</p>
+        <p>Manage repair bookings for {BRAND.name}</p>
         <LoginForm next={next} />
       </div>
     </div>

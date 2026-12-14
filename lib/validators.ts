@@ -29,6 +29,6 @@ export type BookingInput = z.input<typeof bookingSchema>;
 export const statusSchema = z.enum(STATUSES);
 
 export const trackSchema = z.object({
-  reference: z.string().trim().toUpperCase().regex(/^FCL-[A-Z0-9]{6}$/, "Invalid reference"),
+  reference: z.string().trim().toUpperCase().regex(/^[A-Z]{2,4}-[A-Z0-9]{6}$/, "Invalid reference"),
   email: z.string().trim().toLowerCase().email(),
 });

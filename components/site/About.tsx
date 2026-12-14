@@ -1,4 +1,5 @@
 import { W } from "@/components/anim/Split";
+import { BRAND } from "@/lib/brands";
 import { FEATURES, ICONS } from "@/lib/content";
 import { Icon } from "./Icon";
 
@@ -19,8 +20,8 @@ export function About() {
         <div className="ab2">
           <div className="shop" id="shop">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/shop.jpg" alt="FCL shopfront at 60 Goring Road, Worthing" />
-            <span className="badge"><i />Open now in Worthing · 60 Goring Rd</span>
+            <img src={BRAND.shopImage} alt={BRAND.shopAlt} />
+            <span className="badge"><i />Visit us in {BRAND.town} · {BRAND.street}</span>
           </div>
           <div id="feats">
             {FEATURES.map(([h, p]) => (
@@ -31,12 +32,13 @@ export function About() {
             ))}
           </div>
         </div>
-        <div className="astats" id="astats">
-          <div><b><span data-count="2">0</span>M<em>+</em></b><small>Devices Repaired</small></div>
-          <div><b><span data-count="590">0</span>K<em>+</em></b><small>Happy Customers</small></div>
-          <div><b><span data-count="7">0</span><em> days</em></b><small>Open Every Week</small></div>
-          <div><b><span data-count="99">0</span><em>%</em></b><small>Success Rate</small></div>
-        </div>
+        {BRAND.stats.about.length > 0 && (
+          <div className="astats" id="astats">
+            {BRAND.stats.about.map(([n, suffix, label]) => (
+              <div key={label}><b><span data-count={n}>0</span>{suffix.startsWith(" ") || suffix === "%" || suffix === "+" ? <em>{suffix}</em> : <>{suffix.replace("+", "")}{suffix.includes("+") && <em>+</em>}</>}</b><small>{label}</small></div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
