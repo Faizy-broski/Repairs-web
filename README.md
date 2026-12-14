@@ -21,7 +21,24 @@ One GitHub repo
 - **Email:** one Mailchimp Transactional account can send for both. Add each domain under Sending Domains with its own DKIM/SPF records. The "From" address and the shop alert address default from the brand profile; override them with `MAIL_FROM` / `SHOP_NOTIFY_EMAIL` if needed.
 - **Adding another shop:** copy a profile in `lib/brands.ts`, add `public/brands/<id>/logo.png`, create a new Vercel project with `NEXT_PUBLIC_BRAND=<id>` and a new Neon database.
 
-Run a brand locally by setting `NEXT_PUBLIC_BRAND=infinity` in `.env.local`, then restart `npm run dev`.
+### Environment variables per shop
+
+| Where | FCL | Infinity |
+|---|---|---|
+| Local file (git-ignored) | `.env.fcl.local` | `.env.infinity.local` |
+| Vercel | Project "fcl" → Settings → Environment Variables | Project "infinity" → Settings → Environment Variables |
+
+Locally, Next.js only reads `.env.local`, so switch shops with:
+
+```bash
+npm run use:fcl        # copies .env.fcl.local → .env.local
+npm run use:infinity   # copies .env.infinity.local → .env.local
+npm run dev            # restart after switching
+```
+
+`npm run db:migrate` and `npm run seed:admin` also use `.env.local`, so switch first, then run them for that shop's database.
+
+On Vercel, paste each file's values into its own project (or use **Import .env** on the Environment Variables page). Change `NEXT_PUBLIC_SITE_URL` to the live domain, and leave out the `ADMIN_*` lines.
 
 **Stack:** Next.js 15 · React 19 · GSAP + ScrollTrigger + Lenis · Neon Postgres + Drizzle ORM · Auth.js v5 (credentials) · Nodemailer over Mailchimp Transactional SMTP · React Email · Vercel
 
