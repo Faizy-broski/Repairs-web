@@ -5,7 +5,7 @@ import { Layout, s, siteUrl } from "./Layout";
 export type BookingEmailData = {
   reference: string;
   customerName: string;
-  email: string;
+  email: string | null;
   phone: string;
   deviceType: string;
   brandModel: string;

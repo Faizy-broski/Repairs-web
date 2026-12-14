@@ -1,6 +1,7 @@
 "use client";
 import { useActionState, useEffect, useState } from "react";
 import { createUserAction, resetPasswordAction } from "../../actions";
+import { PasswordInput } from "../../PasswordInput";
 
 const EMPTY = { name: "", email: "", password: "", role: "staff" };
 
@@ -14,7 +15,7 @@ export function NewUserForm() {
     <form action={action} style={{ display: "grid", gap: 10 }}>
       <input {...bind("name")} placeholder="Full name" required />
       <input {...bind("email")} type="email" placeholder="Email" required />
-      <input {...bind("password")} type="password" placeholder="Temporary password (10+ chars)" minLength={10} required autoComplete="new-password" />
+      <PasswordInput {...bind("password")} placeholder="Temporary password (10+ chars)" minLength={10} required autoComplete="new-password" />
       <select {...bind("role")}><option value="staff">Staff</option><option value="admin">Admin</option></select>
       <button className="adm-btn" type="submit" disabled={pending} style={{ justifySelf: "start" }}>{pending ? "Adding…" : "Add user"}</button>
       {state?.ok && <p className="adm-msg">{state.ok}</p>}
@@ -27,7 +28,7 @@ export function PasswordForm() {
   const [state, action, pending] = useActionState(resetPasswordAction, undefined);
   return (
     <form action={action} style={{ display: "grid", gap: 10 }}>
-      <input name="password" type="password" placeholder="New password (10+ chars)" minLength={10} required autoComplete="new-password" />
+      <PasswordInput name="password" placeholder="New password (10+ chars)" minLength={10} required autoComplete="new-password" />
       <button className="adm-btn ghost" type="submit" disabled={pending} style={{ justifySelf: "start" }}>Update password</button>
       {state?.ok && <p className="adm-msg">{state.ok}</p>}
       {state?.error && <p className="adm-msg err">{state.error}</p>}

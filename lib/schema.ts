@@ -8,6 +8,7 @@ export const statusEnum = pgEnum("booking_status", [
   "new", "confirmed", "in_progress", "awaiting_parts", "ready", "completed", "cancelled",
 ]);
 export const eventTypeEnum = pgEnum("booking_event_type", ["created", "status_change", "note", "email_sent", "updated"]);
+export const sourceEnum = pgEnum("booking_source", ["online", "walk_in", "phone", "other"]);
 
 export const users = pgTable("users", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -25,7 +26,7 @@ export const bookings = pgTable(
     id: uuid("id").primaryKey().defaultRandom(),
     reference: varchar("reference", { length: 12 }).notNull().unique(),
     customerName: varchar("customer_name", { length: 100 }).notNull(),
-    email: varchar("email", { length: 200 }).notNull(),
+    email: varchar("email", { length: 200 }), // optional for walk-in / phone bookings added by staff
     phone: varchar("phone", { length: 30 }).notNull(),
     deviceType: varchar("device_type", { length: 40 }).notNull(),
     brandModel: varchar("brand_model", { length: 120 }).notNull(),
@@ -33,6 +34,7 @@ export const bookings = pgTable(
     issue: text("issue").notNull(),
     preferredAt: timestamp("preferred_at", { withTimezone: true }),
     contactPref: varchar("contact_pref", { length: 30 }).notNull().default("Phone call"),
+    source: sourceEnum("source").notNull().default("online"),
     status: statusEnum("status").notNull().default("new"),
     quotedPrice: numeric("quoted_price", { precision: 10, scale: 2 }),
     assignedTo: uuid("assigned_to").references(() => users.id, { onDelete: "set null" }),

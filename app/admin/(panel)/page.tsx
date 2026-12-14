@@ -25,7 +25,10 @@ export default async function Dashboard() {
     <>
       <div className="adm-h">
         <div><h1>Dashboard</h1><p>Repair bookings at a glance</p></div>
-        <Link className="adm-btn" href="/admin/bookings?status=new">View new bookings</Link>
+        <div className="adm-actions">
+          <Link className="adm-btn ghost" href="/admin/bookings?status=new">View new bookings</Link>
+          <Link className="adm-btn" href="/admin/bookings/new">+ New booking</Link>
+        </div>
       </div>
       <div className="adm-stats">
         <div className="adm-card adm-stat hl"><small>New, awaiting contact</small><b>{counts.new ?? 0}</b></div>

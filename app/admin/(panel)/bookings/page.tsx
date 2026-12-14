@@ -5,6 +5,8 @@ import { fmt, StatusBadge } from "../StatusBadge";
 
 export const metadata = { title: "Bookings" };
 
+const SOURCE = { online: "Online", walk_in: "Walk-in", phone: "Phone booking", other: "Added by staff" } as const;
+
 export default async function BookingsPage({ searchParams }: { searchParams: Promise<BookingFilters> }) {
   const f = await searchParams;
   const { rows, total, page, pages } = await listBookings(f);
@@ -18,7 +20,10 @@ export default async function BookingsPage({ searchParams }: { searchParams: Pro
     <>
       <div className="adm-h">
         <div><h1>Bookings</h1><p>{total} booking{total === 1 ? "" : "s"}{f.status ? ` · ${STATUS_LABEL[f.status as keyof typeof STATUS_LABEL] ?? ""}` : ""}</p></div>
-        <a className="adm-btn ghost" href={`/admin/export?${exportQs}`}>Export CSV</a>
+        <div className="adm-actions">
+          <a className="adm-btn ghost" href={`/admin/export?${exportQs}`}>Export CSV</a>
+          <Link className="adm-btn" href="/admin/bookings/new">+ New booking</Link>
+        </div>
       </div>
       <div className="adm-card">
         <form className="adm-filters" method="get">
@@ -48,7 +53,7 @@ export default async function BookingsPage({ searchParams }: { searchParams: Pro
                 {rows.map((b) => (
                   <tr key={b.id}>
                     <td><Link className="ref" href={`/admin/bookings/${b.id}`}>{b.reference}</Link></td>
-                    <td>{b.customerName}<small>{b.email}</small><small>{b.phone}</small></td>
+                    <td>{b.customerName}{b.email && <small>{b.email}</small>}<small>{b.phone}</small>{b.source !== "online" && <small>{SOURCE[b.source]}</small>}</td>
                     <td>{b.brandModel}<small>{b.deviceType}</small></td>
                     <td>{b.serviceType}</td>
                     <td>{b.preferredAt ? fmt(b.preferredAt) : <small>Any time</small>}</td>

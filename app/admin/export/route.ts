@@ -21,7 +21,7 @@ export async function GET(req: NextRequest) {
   }
   const f = Object.fromEntries(req.nextUrl.searchParams);
   const rows = await db().select().from(bookings).where(bookingWhere(f)).orderBy(desc(bookings.createdAt)).limit(10000);
-  const cols = ["reference", "createdAt", "status", "customerName", "email", "phone", "contactPref", "deviceType", "brandModel", "serviceType", "preferredAt", "quotedPrice", "issue"] as const;
+  const cols = ["reference", "createdAt", "source", "status", "customerName", "email", "phone", "contactPref", "deviceType", "brandModel", "serviceType", "preferredAt", "quotedPrice", "issue"] as const;
   const csv = [cols.join(","), ...rows.map((r) => cols.map((c) => esc(r[c])).join(","))].join("\r\n");
   return new NextResponse("﻿" + csv, {
     headers: {

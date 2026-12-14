@@ -101,13 +101,15 @@ If SMTP isn't configured, bookings are still saved; emails are skipped and a war
 3. Run the migrations against the production database once: `DATABASE_URL=<prod url> npm run db:migrate`, then `npm run seed:admin`.
 4. Add the domain `fcltechrepair.com` under **Project → Domains**.
 
-When you change the schema later: edit `lib/schema.ts`, run `npm run db:generate`, then `npm run db:migrate`.
+When you change the schema later: edit `lib/schema.ts`, run `npm run db:generate`, then run `npm run db:migrate` **for each shop** (`npm run use:fcl`, then `npm run use:infinity`).
 
 ## How bookings flow
 1. A customer fills in the form under **Book a Repair** and gets a reference such as `FCL-7KQ2MD`.
 2. The customer receives a confirmation email with a tracking link, and `support@fcltechrepair.com` receives an alert with an **Open in admin** button.
 3. Staff open the booking in `/admin` and can set the status, quote a price, assign a technician and add notes. Ticking **Email the customer** sends a branded status update.
 4. The customer checks progress at `/track`. They see only status changes, never internal notes.
+
+Staff can also add walk-in and phone bookings from **Admin → Bookings → + New booking**. Email is optional for these; with an email, the customer can get a confirmation and use `/track`.
 
 Statuses: New → Confirmed → In progress → Awaiting parts → Ready for collection → Completed (or Cancelled).
 

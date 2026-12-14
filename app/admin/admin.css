@@ -77,3 +77,12 @@
 .login-card button{width:100%;justify-content:center;padding:13px;border-radius:99px;font-size:15px;margin-top:4px}
 .login-err{background:#ffe8ea;color:#c10f19;font-size:13px;border-radius:10px;padding:10px 12px;margin-bottom:14px}
 .adm-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* password show/hide */
+.pw{position:relative}
+.pw input{width:100%;padding-right:46px!important}
+.login-card .pw{margin-bottom:16px}.login-card .pw input{margin-bottom:0}
+.pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:9px;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer;transition:color .2s,background .2s}
+.pw-eye:hover{color:var(--p1);background:var(--sky)}
+.pw-eye svg{width:19px;height:19px}
+.login-card .pw-eye{width:36px;padding:0;margin:0;border-radius:9px;box-shadow:none}

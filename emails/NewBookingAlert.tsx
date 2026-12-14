@@ -7,7 +7,7 @@ export default function NewBookingAlert({ b, id }: { b: BookingEmailData; id: st
     <Layout preview={`New booking ${b.reference}: ${b.serviceType} — ${b.brandModel}`}>
       <Text style={s.h1}>New repair booking · {b.reference}</Text>
       <Text style={s.label}>Customer</Text>
-      <Text style={s.value}>{b.customerName}<br />{b.email}<br />{b.phone} (prefers {b.contactPref.toLowerCase()})</Text>
+      <Text style={s.value}>{b.customerName}<br />{b.email ?? "No email"}<br />{b.phone} (prefers {b.contactPref.toLowerCase()})</Text>
       <Text style={s.label}>Device</Text>
       <Text style={s.value}>{b.deviceType} · {b.brandModel}</Text>
       <Text style={s.label}>Service</Text>

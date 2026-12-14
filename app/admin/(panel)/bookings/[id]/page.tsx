@@ -10,8 +10,11 @@ import { getAdmin } from "../../../session";
 import { fmt, StatusBadge } from "../../StatusBadge";
 import { UpdateForm } from "./UpdateForm";
 
-export default async function BookingDetail({ params }: { params: Promise<{ id: string }> }) {
+const SOURCE = { online: "Online booking", walk_in: "Walk-in", phone: "Phone booking", other: "Added by staff" } as const;
+
+export default async function BookingDetail({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ created?: string }> }) {
   const { id } = await params;
+  const { created } = await searchParams;
   if (!z.string().uuid().safeParse(id).success) notFound();
   const me = await getAdmin();
 
@@ -32,6 +35,7 @@ export default async function BookingDetail({ params }: { params: Promise<{ id: 
   return (
     <>
       <Link className="adm-back" href="/admin/bookings">← All bookings</Link>
+      {created && <p className="adm-msg" style={{ margin: "0 0 14px", fontWeight: 600 }}>Booking {b.reference} created.{b.email ? "" : " No email given: give the customer this reference for their receipt."}</p>}
       <div className="adm-h">
         <div>
           <h1>{b.reference} <StatusBadge s={b.status} /></h1>
@@ -40,7 +44,7 @@ export default async function BookingDetail({ params }: { params: Promise<{ id: 
         <div className="adm-actions">
           <a className="adm-btn ghost" href={`tel:${tel}`}>Call</a>
           <a className="adm-btn ghost" href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          <a className="adm-btn ghost" href={`mailto:${b.email}?subject=${encodeURIComponent(`Your repair ${b.reference}`)}&cc=${SITE.email}`}>Email</a>
+          {b.email && <a className="adm-btn ghost" href={`mailto:${b.email}?subject=${encodeURIComponent(`Your repair ${b.reference}`)}&cc=${SITE.email}`}>Email</a>}
         </div>
       </div>
       <div className="adm-grid2">
@@ -49,9 +53,10 @@ export default async function BookingDetail({ params }: { params: Promise<{ id: 
             <h2>Customer &amp; device</h2>
             <dl className="adm-kv">
               <dt>Name</dt><dd>{b.customerName}</dd>
-              <dt>Email</dt><dd><a href={`mailto:${b.email}`}>{b.email}</a></dd>
+              <dt>Email</dt><dd>{b.email ? <a href={`mailto:${b.email}`}>{b.email}</a> : "Not given"}</dd>
               <dt>Phone</dt><dd><a href={`tel:${tel}`}>{b.phone}</a></dd>
               <dt>Prefers</dt><dd>{b.contactPref}</dd>
+              <dt>Source</dt><dd>{SOURCE[b.source]}</dd>
               <dt>Device</dt><dd>{b.deviceType} · {b.brandModel}</dd>
               <dt>Service</dt><dd>{b.serviceType}</dd>
               <dt>Drop-off</dt><dd>{b.preferredAt ? fmt(b.preferredAt) : "Any time during opening hours"}</dd>

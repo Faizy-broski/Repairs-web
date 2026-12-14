@@ -7,12 +7,16 @@ import { revalidatePath } from "next/cache";
 import { createElement } from "react";
 import { z } from "zod";
 import { requireUser, signIn, signOut } from "@/auth";
+import BookingReceived from "@/emails/BookingReceived";
 import StatusUpdate from "@/emails/StatusUpdate";
 import { db } from "@/lib/db";
 import { sendMail } from "@/lib/mailer";
 import { bookingEvents, bookings, users } from "@/lib/schema";
 import { SITE, STATUS_LABEL } from "@/lib/site";
-import { statusSchema } from "@/lib/validators";
+import { newReference } from "@/lib/reference";
+import { ukLocalToDate } from "@/lib/uk-time";
+import { adminBookingSchema, statusSchema } from "@/lib/validators";
+import { redirect } from "next/navigation";
 
 export type ActionState = { ok?: string; error?: string } | undefined;
 
@@ -83,7 +87,8 @@ export async function updateBookingAction(_: ActionState, form: FormData): Promi
     .where(eq(bookings.id, id));
 
   let emailMsg = "";
-  if (notify === "on") {
+  if (notify === "on" && !b.email) emailMsg = " (No email on file, so the customer wasn't emailed.)";
+  if (notify === "on" && b.email) {
     try {
       const r = await sendMail({
         to: b.email,
@@ -112,8 +117,70 @@ export async function deleteBookingAction(form: FormData) {
   const id = z.string().uuid().parse(form.get("id"));
   await db().delete(bookings).where(eq(bookings.id, id));
   revalidatePath("/admin/bookings");
-  const { redirect } = await import("next/navigation");
   redirect("/admin/bookings");
+}
+
+const SOURCE_LABEL = { walk_in: "walk-in", phone: "phone", other: "staff" } as const;
+
+export async function createBookingAction(_: ActionState, form: FormData): Promise<ActionState> {
+  const user = await requireUser();
+  const parsed = adminBookingSchema.safeParse(Object.fromEntries(form));
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Invalid input" };
+  const d = parsed.data;
+
+  const values = {
+    customerName: d.name,
+    email: d.email,
+    phone: d.phone,
+    deviceType: d.deviceType,
+    brandModel: d.brandModel,
+    serviceType: d.serviceType,
+    issue: d.issue,
+    preferredAt: d.preferredAt ? ukLocalToDate(d.preferredAt) : null,
+    contactPref: d.contactPref,
+    source: d.source,
+    status: d.status,
+    quotedPrice: d.quotedPrice ? Number(d.quotedPrice).toFixed(2) : null,
+    assignedTo: d.assignedTo,
+  };
+
+  let row: { id: string; reference: string } | undefined;
+  for (let attempt = 0; attempt < 4 && !row; attempt++) {
+    try {
+      [row] = await db().insert(bookings).values({ ...values, reference: newReference() }).returning({ id: bookings.id, reference: bookings.reference });
+    } catch (e: unknown) {
+      const code = (e as { cause?: { code?: string } })?.cause?.code ?? (e as { code?: string })?.code;
+      if (code !== "23505") {
+        console.error("[admin] create booking failed", e);
+        return { error: "Couldn't save the booking. Please try again." };
+      }
+    }
+  }
+  if (!row) return { error: "Couldn't save the booking. Please try again." };
+
+  const events: (typeof bookingEvents.$inferInsert)[] = [
+    { bookingId: row.id, type: "created", actorId: user.id, message: `Booking added in admin (${SOURCE_LABEL[d.source]}) by ${user.name}` },
+  ];
+  if (d.status !== "new") events.push({ bookingId: row.id, type: "status_change", actorId: user.id, message: `Status: ${STATUS_LABEL[d.status]}` });
+  if (values.quotedPrice) events.push({ bookingId: row.id, type: "updated", actorId: user.id, message: `Quoted price set to £${values.quotedPrice}` });
+
+  if (d.notify === "on" && d.email) {
+    try {
+      const r = await sendMail({
+        to: d.email,
+        subject: `Booking ${row.reference} confirmed — ${SITE.name}`,
+        react: createElement(BookingReceived, { b: { ...values, email: d.email, reference: row.reference } }),
+      });
+      if (r.ok) events.push({ bookingId: row.id, type: "email_sent", actorId: user.id, message: "Booking confirmation emailed to customer" });
+    } catch (e) {
+      console.error("[admin] confirmation email failed", e);
+    }
+  }
+  await db().insert(bookingEvents).values(events);
+
+  revalidatePath("/admin/bookings");
+  revalidatePath("/admin");
+  redirect(`/admin/bookings/${row.id}?created=1`);
 }
 
 /* ---------- users ---------- */
