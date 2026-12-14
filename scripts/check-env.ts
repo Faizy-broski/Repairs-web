@@ -1,7 +1,8 @@
 // Checks the active .env.local: required settings, Neon connection + tables, SMTP login (sends nothing).
-// Usage: npm run use:<brand> && npm run check:env
+// Usage: npm run check:env                      (checks .env.local)
+//        npm run check:env -- .env.infinity.local (checks a specific shop's file)
 import { config } from "dotenv";
-config({ path: ".env.local" });
+config({ path: process.argv[2] || ".env.local", quiet: true });
 
 import { neon } from "@neondatabase/serverless";
 import nodemailer from "nodemailer";

@@ -13,7 +13,8 @@
     "seed:admin": "tsx scripts/seed-admin.ts",
     "use:fcl": "node scripts/use-brand.mjs fcl",
     "use:infinity": "node scripts/use-brand.mjs infinity",
-    "check:env": "tsx scripts/check-env.ts"
+    "check:env": "tsx scripts/check-env.ts",
+    "test:email": "tsx --tsconfig scripts/tsconfig.json scripts/send-test-email.ts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

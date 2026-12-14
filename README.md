@@ -38,7 +38,9 @@ npm run dev            # restart after switching
 
 `npm run db:migrate` and `npm run seed:admin` also use `.env.local`, so switch first, then run them for that shop's database.
 
-`npm run check:env` tests the active shop's settings, database (tables and admin) and SMTP login without sending any email.
+`npm run check:env` tests the active shop's settings, database (tables and admin) and SMTP login without sending any email. Add a file name to check a specific shop: `npm run check:env -- .env.infinity.local`.
+
+`npm run test:email -- .env.fcl.local you@example.com` sends a sample booking confirmation through that shop's real SMTP, to test delivery. In Gmail, open it and use **⋮ → Show original** to confirm SPF, DKIM and DMARC say PASS.
 
 On Vercel, paste each file's values into its own project (or use **Import .env** on the Environment Variables page). Change `NEXT_PUBLIC_SITE_URL` to the live domain, and leave out the `ADMIN_*` lines.
 
