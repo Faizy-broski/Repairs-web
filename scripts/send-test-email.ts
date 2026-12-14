@@ -13,6 +13,7 @@ async function main() {
   const nodemailer = (await import("nodemailer")).default;
   const { BRAND } = await import("../lib/brands");
   const { default: BookingReceived } = await import("../emails/BookingReceived");
+  const { logoAttachment } = await import("../lib/email-assets");
 
   const e = process.env;
   const port = Number(e.SMTP_PORT || 587);
@@ -30,6 +31,7 @@ async function main() {
     subject: `Test: booking confirmation — ${BRAND.name}`,
     html: await render(sample),
     text: await render(sample, { plainText: true }),
+    attachments: logoAttachment(),
   });
   console.log(`Sent via ${e.SMTP_HOST} as ${e.SMTP_USER}`);
   console.log(`  accepted: ${info.accepted.join(", ") || "-"}  rejected: ${info.rejected.join(", ") || "-"}`);

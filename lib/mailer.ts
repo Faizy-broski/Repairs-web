@@ -3,6 +3,7 @@ import { render } from "@react-email/render";
 import nodemailer, { type Transporter } from "nodemailer";
 import type { ReactElement } from "react";
 import { BRAND } from "./brands";
+import { logoAttachment } from "./email-assets";
 
 let transporter: Transporter | null = null;
 
@@ -38,6 +39,7 @@ export async function sendMail(opts: { to: string; subject: string; react: React
     subject: opts.subject,
     html,
     text,
+    attachments: logoAttachment(),
   });
   return { ok: true as const };
 }

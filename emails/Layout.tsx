@@ -1,6 +1,7 @@
 import { Body, Container, Head, Hr, Html, Img, Preview, Section, Text } from "@react-email/components";
 import type { ReactNode } from "react";
 import { BRAND } from "@/lib/brands";
+import { LOGO_CID } from "@/lib/email-assets";
 
 export const siteUrl = () => (process.env.NEXT_PUBLIC_SITE_URL || BRAND.siteUrl).replace(/\/$/, "");
 
@@ -27,10 +28,10 @@ export function Layout({ preview, children }: { preview: string; children: React
         <Container style={{ maxWidth: "580px", margin: "0 auto", background: "#fff", borderRadius: "20px", overflow: "hidden", boxShadow: `0 10px 30px rgba(${c.shadowRgb},.08)` }}>
           <Section style={{ background: `linear-gradient(110deg,${c.p2},${c.p3},${c.p1})`, backgroundColor: c.p1, padding: "22px 32px", textAlign: "center" as const }}>
             {onDark ? (
-              <Img src={`${siteUrl()}${BRAND.logoWhite}`} alt={BRAND.short} width="170" style={{ margin: "0 auto" }} />
+              <Img src={`cid:${LOGO_CID}`} alt={BRAND.short} width="170" style={{ margin: "0 auto" }} />
             ) : (
               <Section style={{ background: "#fff", borderRadius: "14px", display: "inline-block", padding: "8px 18px" }}>
-                <Img src={`${siteUrl()}${BRAND.logo}`} alt={BRAND.short} width="120" style={{ margin: "0 auto" }} />
+                <Img src={`cid:${LOGO_CID}`} alt={BRAND.short} width="120" style={{ margin: "0 auto" }} />
               </Section>
             )}
           </Section>
