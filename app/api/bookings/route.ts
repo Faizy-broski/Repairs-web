@@ -8,6 +8,7 @@ import { rateLimit } from "@/lib/rate-limit";
 import { newReference } from "@/lib/reference";
 import { bookingEvents, bookings } from "@/lib/schema";
 import { SITE } from "@/lib/site";
+import { ukLocalToDate } from "@/lib/uk-time";
 import { bookingSchema } from "@/lib/validators";
 
 export const runtime = "nodejs";
@@ -46,7 +47,7 @@ export async function POST(req: NextRequest) {
     brandModel: d.brandModel,
     serviceType: d.serviceType,
     issue: d.issue,
-    preferredAt: d.preferredAt ? new Date(d.preferredAt) : null,
+    preferredAt: d.preferredAt ? ukLocalToDate(d.preferredAt) : null,
     contactPref: d.contactPref,
   };
 
@@ -85,10 +86,11 @@ export async function POST(req: NextRequest) {
     }),
   ]);
   const sent = results.filter((r) => r.status === "fulfilled" && r.value.ok).length;
+  const customerEmailed = results[0].status === "fulfilled" && results[0].value.ok;
   results.forEach((r) => r.status === "rejected" && console.error("[bookings] email failed", r.reason));
   if (sent) {
     await db().insert(bookingEvents).values({ bookingId: row.id, type: "email_sent", message: `Confirmation emails sent (${sent}/2)` });
   }
 
-  return NextResponse.json({ reference: row.reference }, { status: 201 });
+  return NextResponse.json({ reference: row.reference, emailed: customerEmailed }, { status: 201 });
 }

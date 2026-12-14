@@ -19,7 +19,7 @@ export const bookingSchema = z.object({
     .trim()
     .optional()
     .transform((v) => (v ? v : undefined))
-    .refine((v) => !v || !Number.isNaN(Date.parse(v)), "Invalid date"),
+    .refine((v) => !v || /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(v), "Invalid date"),
   contactPref: z.enum(CONTACT_PREFS).default("Phone call"),
   // honeypot — must stay empty
   company: z.string().max(0).optional().or(z.literal("")),

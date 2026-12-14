@@ -76,3 +76,4 @@
 .login-card input:focus{outline:0;border-color:var(--t-focus);box-shadow:0 0 0 4px rgba(var(--p3-rgb),.12)}
 .login-card button{width:100%;justify-content:center;padding:13px;border-radius:99px;font-size:15px;margin-top:4px}
 .login-err{background:#ffe8ea;color:#c10f19;font-size:13px;border-radius:10px;padding:10px 12px;margin-bottom:14px}
+.adm-actions{display:flex;gap:10px;flex-wrap:wrap}

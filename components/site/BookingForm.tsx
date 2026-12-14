@@ -5,7 +5,7 @@ import { CONTACT_PREFS, DEVICE_TYPES, SERVICE_TYPES, SITE } from "@/lib/site";
 type State =
   | { kind: "idle" }
   | { kind: "sending" }
-  | { kind: "ok"; reference: string; name: string; email: string }
+  | { kind: "ok"; reference: string; name: string; email: string; emailed: boolean }
   | { kind: "error"; message: string; fields?: Record<string, string[]> };
 
 export function BookingForm() {
@@ -26,8 +26,7 @@ export function BookingForm() {
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
-    // datetime-local has no timezone; convert in the browser (UK time) so the UTC server stores the right instant.
-    if (data.preferredAt) data.preferredAt = new Date(data.preferredAt).toISOString();
+    // preferredAt is sent as the raw wall-clock time; the server reads it as UK time whatever the visitor's computer is set to.
     setState({ kind: "sending" });
     try {
       const res = await fetch("/api/bookings", {
@@ -40,7 +39,7 @@ export function BookingForm() {
         setState({ kind: "error", message: json.error || `Something went wrong. Please call us on ${SITE.phone}.`, fields: json.fields });
         return;
       }
-      setState({ kind: "ok", reference: json.reference, name: data.name, email: data.email });
+      setState({ kind: "ok", reference: json.reference, name: data.name, email: data.email, emailed: json.emailed !== false });
       formRef.current?.reset();
       setService("");
     } catch {
@@ -87,7 +86,8 @@ export function BookingForm() {
       <p className="fmsg" role="status">
         {state.kind === "ok" && (
           <>
-            Thanks, {state.name.split(" ")[0]}! Your booking reference is <b>{state.reference}</b>. We&apos;ve emailed a confirmation to {state.email}.{" "}
+            Thanks, {state.name.split(" ")[0]}! Your booking reference is <b>{state.reference}</b>.{" "}
+            {state.emailed ? <>We&apos;ve emailed a confirmation to {state.email}.</> : <>Please note it down — we&apos;ll contact you shortly.</>}{" "}
             <a href={`/track?ref=${state.reference}`} style={{ textDecoration: "underline" }}>Track your repair</a>
           </>
         )}

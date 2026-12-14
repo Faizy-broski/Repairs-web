@@ -39,7 +39,7 @@ export async function trackAction(_: TrackResult, form: FormData): Promise<Track
     .select({ message: bookingEvents.message, at: bookingEvents.createdAt })
     .from(bookingEvents)
     .where(and(eq(bookingEvents.bookingId, b.id), inArray(bookingEvents.type, ["created", "status_change"])))
-    .orderBy(asc(bookingEvents.createdAt));
+    .orderBy(asc(bookingEvents.createdAt), asc(bookingEvents.id));
 
   const fmt = (d: Date) => d.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/London" });
   return {

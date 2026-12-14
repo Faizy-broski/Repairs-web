@@ -23,7 +23,7 @@ export default async function BookingDetail({ params }: { params: Promise<{ id: 
       .from(bookingEvents)
       .leftJoin(users, eq(users.id, bookingEvents.actorId))
       .where(eq(bookingEvents.bookingId, id))
-      .orderBy(asc(bookingEvents.createdAt)),
+      .orderBy(asc(bookingEvents.createdAt), asc(bookingEvents.id)),
     db().select({ id: users.id, name: users.name }).from(users).where(eq(users.active, true)),
   ]);
   const tel = b.phone.replace(/[^\d+]/g, "");
@@ -37,7 +37,7 @@ export default async function BookingDetail({ params }: { params: Promise<{ id: 
           <h1>{b.reference} <StatusBadge s={b.status} /></h1>
           <p>Booked {fmt(b.createdAt)} · last updated {fmt(b.updatedAt)}</p>
         </div>
-        <div className="adm-row" style={{ flex: "0 0 auto" }}>
+        <div className="adm-actions">
           <a className="adm-btn ghost" href={`tel:${tel}`}>Call</a>
           <a className="adm-btn ghost" href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <a className="adm-btn ghost" href={`mailto:${b.email}?subject=${encodeURIComponent(`Your repair ${b.reference}`)}&cc=${SITE.email}`}>Email</a>
@@ -75,7 +75,6 @@ export default async function BookingDetail({ params }: { params: Promise<{ id: 
           <div className="adm-card">
             <h2>Update booking</h2>
             <UpdateForm
-              key={b.updatedAt.toISOString()}
               id={b.id}
               status={b.status}
               quotedPrice={b.quotedPrice ?? ""}
