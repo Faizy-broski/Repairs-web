@@ -1,9 +1,9 @@
 // Sends a sample booking confirmation through a shop's real SMTP settings.
 // Usage: npm run test:email -- <env-file> <to-address>
 //   e.g. npm run test:email -- .env.fcl.local you@gmail.com
-import { config } from "dotenv";
+import { loadEnvFile } from "./load-env";
 const [envFile = ".env.local", to] = process.argv.slice(2);
-config({ path: envFile, quiet: true });
+loadEnvFile(envFile);
 
 async function main() {
   if (!to) throw new Error("Usage: npm run test:email -- <env-file> <to-address>");

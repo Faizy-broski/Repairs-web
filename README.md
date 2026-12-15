@@ -97,6 +97,8 @@ npm run dev                     # http://localhost:3000  ·  admin at /admin
    ```
 If SMTP isn't configured, bookings are still saved; emails are skipped and a warning is logged.
 
+**Passwords with `#` or `$`:** in env files an unquoted `#` starts a comment, so the password gets cut short and the server answers `535 Incorrect authentication data`. Wrap the value in single quotes and write each `$` as `\$`, e.g. `SMTP_PASS='ab#cd\$ef'`. On Vercel, paste the password as-is (no quotes or escaping). Run `npm run check:env -- <file>` to confirm the login.
+
 ## Deploying to Vercel
 1. Push this repo to GitHub and import it in Vercel. The framework is detected automatically.
 2. Add every variable from `.env.example` (except the `ADMIN_*` seed values) under **Project → Settings → Environment Variables**. Set `NEXT_PUBLIC_SITE_URL=https://fcltechrepair.com`.
