@@ -72,7 +72,8 @@ export function SiteAnimations() {
     tl.to("#pre b", { width: "100%", duration: 0.7, ease: "power2.inOut" })
       .to("#pre", { yPercent: -100, duration: 0.8, ease: "power4.inOut", onComplete: () => $("#pre")?.classList.add("gone") })
       .from("#hbg", { scale: 1.2, duration: 1.8, ease: "power3.out" }, "-=.6")
-      .from(".top,.nav .wrap>*", { y: -30, opacity: 0, duration: 0.8, stagger: 0.08, ease: "power3.out" }, "-=1.5")
+      // clearProps: otherwise GSAP leaves the desktop transform (e.g. the logo's translateX(-50%)) inline, and it sticks after resizing to mobile
+      .from(".top,.nav .wrap>*", { y: -30, opacity: 0, duration: 0.8, stagger: 0.08, ease: "power3.out", clearProps: "transform,opacity" }, "-=1.5")
       .from("#htitle .w>span", { yPercent: 120, rotate: 6, duration: 1.1, stagger: 0.06, ease: "power4.out" }, "-=1.2")
       .from(".hero .lead", { y: 30, opacity: 0, filter: "blur(8px)", duration: 0.9, ease: "power3.out" }, "-=.7")
       .from(".hero .ha:not(.lead)", { y: 30, opacity: 0, duration: 0.8, stagger: 0.12, ease: "power3.out" }, "-=.6")
@@ -144,7 +145,7 @@ export function SiteAnimations() {
     });
     $$(".rv").forEach((el) => {
       const kids = Array.from(el.children).filter((c) => !c.classList.contains("split"));
-      gsap.from(kids, { y: 30, opacity: 0, filter: "blur(6px)", duration: 1, stagger: 0.12, delay: 0.15, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });
+      gsap.from(kids, { y: 30, opacity: 0, duration: 1, stagger: 0.12, delay: 0.15, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });
     });
 
     /* about */
@@ -181,6 +182,26 @@ export function SiteAnimations() {
 
     /* footer */
     gsap.from("footer li", { x: -20, opacity: 0, duration: 0.5, stagger: 0.03, delay: 0.3, scrollTrigger: { trigger: "footer", start: "top 85%" } });
+
+    /* pause CSS decoration loops in sections that are off-screen */
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((en) => en.target.toggleAttribute("data-off", !en.isIntersecting)),
+      { rootMargin: "200px 0px" },
+    );
+    $$("main > section, footer").forEach((el) => io.observe(el));
+    cleanups.push(() => io.disconnect());
+
+    /* pause GSAP idle loops (floating phone, pills, process image) while their section is off-screen */
+    const idle = gsap.getTweensOf(["#phone", ".pill", "#pimg img"]).filter((t) => t.repeat() === -1);
+    const idleIo = new IntersectionObserver((entries) => {
+      entries.forEach((en) =>
+        idle
+          .filter((t) => (t.targets() as Element[]).some((el) => en.target.contains(el)))
+          .forEach((t) => (en.isIntersecting ? t.resume() : t.pause())),
+      );
+    });
+    [$("#top"), $("#pimg")?.closest("section")].forEach((el) => el && idleIo.observe(el));
+    cleanups.push(() => idleIo.disconnect());
 
     const refresh = () => ScrollTrigger.refresh();
     window.addEventListener("load", refresh);

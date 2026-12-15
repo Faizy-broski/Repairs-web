@@ -4,7 +4,7 @@ import { Icon } from "./Icon";
 
 function Step({ s, n }: { s: [string, string, string]; n: number }) {
   return (
-    <div className="step">
+    <div className="step" style={{ order: n }}>
       <div className="num"><Icon d={s[2]} /><span className="n">{n}</span></div>
       <h3>{s[0]}</h3>
       <p>{s[1]}</p>

@@ -379,3 +379,39 @@ footer ul a{transition:color .25s,padding .25s}footer ul a:hover{color:var(--blu
 @keyframes bkBadge{from{transform:scale(0)}}
 @keyframes bkDraw{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.bk-ov,.bk-card,.bk-badge{animation:none}.bk-ring,.bk-tick{animation:none;stroke-dashoffset:0}}
+
+/* ===== Performance =====
+   Keep the look, drop what forces a repaint every frame:
+   - backdrop-filter over moving/animated content is re-blurred each frame: swapped for a slightly more opaque fill
+   - huge background-position / custom-property animations repaint whole areas: made static
+   - animated layers promoted to the compositor
+   - decorative loops pause when their section is off-screen ([data-off], set in SiteAnimations) */
+.nav.solid{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.96)}
+.card{backdrop-filter:none;-webkit-backdrop-filter:none} /* its own photo (::before) covers the blur completely */
+.pill{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.24)}
+.sv{backdrop-filter:none;background:rgba(255,255,255,.92)}
+.shop .badge{backdrop-filter:none;background:rgba(255,255,255,.95)}
+.rc{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.88)}
+.fq{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.92)}
+.urg,.form{backdrop-filter:none;-webkit-backdrop-filter:none}
+.play{backdrop-filter:none;background:rgba(255,255,255,.3)}
+.vcta{backdrop-filter:none;background:rgba(var(--p3-rgb),.9)}
+.ellipse{animation:none;background-size:100% 100%;will-change:transform}
+.ellipse::after{animation:none}
+.dotgrid,.faq .aura,footer .fbg{animation:none}
+.glow,.mesh i,footer .fglow,footer .scan,.grid-bg,.iso,.pill,#vimg,#pimg img{will-change:transform}
+[data-off] *,[data-off] *::before,[data-off] *::after{animation-play-state:paused!important}
+/* button shine: same sweep, but transform instead of `left` (which forced layout every frame) */
+.btn::after{animation-name:shineT}
+@keyframes shineT{0%,55%{transform:skewX(-20deg) translateX(0)}100%{transform:skewX(-20deg) translateX(475%)}}
+.pwrap{will-change:transform}
+
+/* ===== Mobile fixes ===== */
+/* single column: un-nest the two step columns so steps read 1, 2, 3, 4 (each .step carries order:n) */
+@media(max-width:600px){.pgrid{gap:40px}.pcol{display:contents}}
+/* video box: aspect-ratio + min-height made it ~690px wide on phones (min-height turns into a min-width); use a taller ratio instead */
+@media(max-width:700px){
+  .vbox{aspect-ratio:4/3;min-height:0;border-radius:20px}
+  .vcta{padding:18px 22px;border-radius:18px;max-width:86%;gap:8px}
+  .vcta b{font-size:14px}.vcta span{width:46px;height:46px}
+}
