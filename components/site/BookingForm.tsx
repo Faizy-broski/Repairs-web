@@ -1,6 +1,7 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { CONTACT_PREFS, DEVICE_TYPES, SERVICE_TYPES, SITE } from "@/lib/site";
+import { BookingSuccess } from "./BookingSuccess";
 
 type State =
   | { kind: "idle" }
@@ -11,6 +12,8 @@ type State =
 export function BookingForm() {
   const [state, setState] = useState<State>({ kind: "idle" });
   const [service, setService] = useState("");
+  const [showPopup, setShowPopup] = useState(false);
+  const closePopup = useCallback(() => setShowPopup(false), []);
   const formRef = useRef<HTMLFormElement>(null);
 
   // "Learn More" on a service card preselects that service here.
@@ -40,6 +43,7 @@ export function BookingForm() {
         return;
       }
       setState({ kind: "ok", reference: json.reference, name: data.name, email: data.email, emailed: json.emailed !== false });
+      setShowPopup(true);
       formRef.current?.reset();
       setService("");
     } catch {
@@ -83,11 +87,13 @@ export function BookingForm() {
       <button className="send" type="submit" disabled={state.kind === "sending"}>
         {state.kind === "sending" ? "Sending…" : "Book My Repair"}
       </button>
+      {state.kind === "ok" && showPopup && (
+        <BookingSuccess reference={state.reference} name={state.name} email={state.email} emailed={state.emailed} onClose={closePopup} />
+      )}
       <p className="fmsg" role="status">
         {state.kind === "ok" && (
           <>
-            Thanks, {state.name.split(" ")[0]}! Your booking reference is <b>{state.reference}</b>.{" "}
-            {state.emailed ? <>We&apos;ve emailed a confirmation to {state.email}.</> : <>Please note it down — we&apos;ll contact you shortly.</>}{" "}
+            Booking confirmed — reference <b>{state.reference}</b>.{" "}
             <a href={`/track?ref=${state.reference}`} style={{ textDecoration: "underline" }}>Track your repair</a>
           </>
         )}
