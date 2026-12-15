@@ -144,7 +144,7 @@ export function SiteAnimations() {
     });
     $$(".rv").forEach((el) => {
       const kids = Array.from(el.children).filter((c) => !c.classList.contains("split"));
-      gsap.from(kids, { y: 30, opacity: 0, filter: "blur(6px)", duration: 1, stagger: 0.12, delay: 0.15, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });
+      gsap.from(kids, { y: 30, opacity: 0, duration: 1, stagger: 0.12, delay: 0.15, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });
     });
 
     /* about */
@@ -181,6 +181,26 @@ export function SiteAnimations() {
 
     /* footer */
     gsap.from("footer li", { x: -20, opacity: 0, duration: 0.5, stagger: 0.03, delay: 0.3, scrollTrigger: { trigger: "footer", start: "top 85%" } });
+
+    /* pause CSS decoration loops in sections that are off-screen */
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((en) => en.target.toggleAttribute("data-off", !en.isIntersecting)),
+      { rootMargin: "200px 0px" },
+    );
+    $$("main > section, footer").forEach((el) => io.observe(el));
+    cleanups.push(() => io.disconnect());
+
+    /* pause GSAP idle loops (floating phone, pills, process image) while their section is off-screen */
+    const idle = gsap.getTweensOf(["#phone", ".pill", "#pimg img"]).filter((t) => t.repeat() === -1);
+    const idleIo = new IntersectionObserver((entries) => {
+      entries.forEach((en) =>
+        idle
+          .filter((t) => (t.targets() as Element[]).some((el) => en.target.contains(el)))
+          .forEach((t) => (en.isIntersecting ? t.resume() : t.pause())),
+      );
+    });
+    [$("#top"), $("#pimg")?.closest("section")].forEach((el) => el && idleIo.observe(el));
+    cleanups.push(() => idleIo.disconnect());
 
     const refresh = () => ScrollTrigger.refresh();
     window.addEventListener("load", refresh);
