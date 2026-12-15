@@ -2,6 +2,7 @@
 import { useActionState, useEffect, useState } from "react";
 import { STATUSES, STATUS_LABEL, type BookingStatus } from "@/lib/site";
 import { updateBookingAction } from "../../../actions";
+import { toast } from "../../../ui/toast";
 
 export function UpdateForm(p: { id: string; status: BookingStatus; quotedPrice: string; assignedTo: string; staff: { id: string; name: string }[] }) {
   const [state, action, pending] = useActionState(updateBookingAction, undefined);
@@ -12,7 +13,10 @@ export function UpdateForm(p: { id: string; status: BookingStatus; quotedPrice: 
   const [note, setNote] = useState("");
   const [notify, setNotify] = useState(false);
   useEffect(() => {
-    if (state?.ok) { setNote(""); setNotify(false); }
+    if (state?.ok) {
+      setNote(""); setNotify(false);
+      toast(state.ok, /failed|skipped|wasn.t/i.test(state.ok) ? "info" : "success", 4500);
+    }
   }, [state]);
 
   const label = { fontSize: 13, fontWeight: 500 } as const;
@@ -42,7 +46,6 @@ export function UpdateForm(p: { id: string; status: BookingStatus; quotedPrice: 
         <input type="checkbox" name="notify" checked={notify} onChange={(e) => setNotify(e.target.checked)} /> Email the customer about this update (includes the note)
       </label>
       <button className="adm-btn" type="submit" disabled={pending} style={{ justifySelf: "start" }}>{pending ? "Saving…" : "Save changes"}</button>
-      {state?.ok && <p className="adm-msg">{state.ok}</p>}
       {state?.error && <p className="adm-msg err">{state.error}</p>}
     </form>
   );

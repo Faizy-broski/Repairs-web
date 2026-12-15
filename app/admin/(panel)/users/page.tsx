@@ -2,7 +2,7 @@ import { asc } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { users } from "@/lib/schema";
 import { deleteUserAction, toggleUserAction } from "../../actions";
-import { ConfirmButton } from "../../ConfirmButton";
+import { ActionButton } from "../../ui/ActionButton";
 import { getAdmin } from "../../session";
 import { fmt } from "../StatusBadge";
 import { NewUserForm, PasswordForm } from "./Forms";
@@ -33,14 +33,23 @@ export default async function UsersPage() {
                     <td>
                       {u.id !== me.id && (
                         <div className="adm-row-act">
-                          <form action={toggleUserAction}>
-                            <input type="hidden" name="id" value={u.id} />
-                            <button className={`adm-btn sm ${u.active ? "danger" : "ghost"}`} type="submit">{u.active ? "Disable" : "Enable"}</button>
-                          </form>
-                          <form action={deleteUserAction}>
-                            <input type="hidden" name="id" value={u.id} />
-                            <ConfirmButton className="adm-btn sm danger" message={`Delete ${u.name} (${u.email})? They will no longer be able to sign in. This can't be undone.`}>Delete</ConfirmButton>
-                          </form>
+                          <ActionButton
+                            action={toggleUserAction}
+                            fields={{ id: u.id }}
+                            className={`adm-btn sm ${u.active ? "danger" : "ghost"}`}
+                            done={`${u.name} ${u.active ? "disabled. They can no longer sign in." : "enabled."}`}
+                          >
+                            {u.active ? "Disable" : "Enable"}
+                          </ActionButton>
+                          <ActionButton
+                            action={deleteUserAction}
+                            fields={{ id: u.id }}
+                            className="adm-btn sm danger"
+                            done={`${u.name} deleted.`}
+                            confirm={{ title: "Delete staff member?", message: <><b>{u.name}</b> ({u.email}) will be removed and can no longer sign in. Their bookings stay. This can&apos;t be undone.</>, confirmLabel: "Delete" }}
+                          >
+                            Delete
+                          </ActionButton>
                         </div>
                       )}
                     </td>

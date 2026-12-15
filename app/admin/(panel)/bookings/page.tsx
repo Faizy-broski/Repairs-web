@@ -2,7 +2,8 @@ import Link from "next/link";
 import { listBookings, type BookingFilters } from "@/lib/booking-queries";
 import { SERVICE_TYPES, STATUSES, STATUS_LABEL } from "@/lib/site";
 import { deleteBookingAction } from "../../actions";
-import { ConfirmButton } from "../../ConfirmButton";
+import { ActionButton } from "../../ui/ActionButton";
+import { FlashToast } from "../../ui/toast";
 import { getAdmin } from "../../session";
 import { fmt, StatusBadge } from "../StatusBadge";
 
@@ -10,9 +11,9 @@ export const metadata = { title: "Bookings" };
 
 const SOURCE = { online: "Online", walk_in: "Walk-in", phone: "Phone booking", other: "Added by staff" } as const;
 
-export default async function BookingsPage({ searchParams }: { searchParams: Promise<BookingFilters> }) {
+export default async function BookingsPage({ searchParams }: { searchParams: Promise<BookingFilters & { deleted?: string }> }) {
   const me = await getAdmin();
-  const f = await searchParams;
+  const { deleted, ...f } = await searchParams;
   const { rows, total, page, pages } = await listBookings(f);
   const qs = (patch: Partial<BookingFilters>) => {
     const p = new URLSearchParams(Object.entries({ ...f, ...patch }).filter(([, v]) => v) as [string, string][]);
@@ -22,6 +23,7 @@ export default async function BookingsPage({ searchParams }: { searchParams: Pro
 
   return (
     <>
+      {deleted && <FlashToast message={`Booking ${deleted} deleted.`} clear={["deleted"]} />}
       <div className="adm-h">
         <div><h1>Bookings</h1><p>{total} booking{total === 1 ? "" : "s"}{f.status ? ` · ${STATUS_LABEL[f.status as keyof typeof STATUS_LABEL] ?? ""}` : ""}</p></div>
         <div className="adm-actions">
@@ -70,13 +72,17 @@ export default async function BookingsPage({ searchParams }: { searchParams: Pro
                           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>
                         </Link>
                         {me.role === "admin" && (
-                          <form action={deleteBookingAction}>
-                            <input type="hidden" name="id" value={b.id} />
-                            <input type="hidden" name="stay" value="1" />
-                            <ConfirmButton className="adm-icon del" title="Delete booking" aria-label={`Delete booking ${b.reference}`} message={`Delete booking ${b.reference} (${b.customerName}) permanently? This can't be undone.`}>
+                          <ActionButton
+                            action={deleteBookingAction}
+                            fields={{ id: b.id, stay: "1" }}
+                            className="adm-icon del"
+                            title="Delete booking"
+                            aria-label={`Delete booking ${b.reference}`}
+                            done={`Booking ${b.reference} deleted.`}
+                            confirm={{ title: "Delete this booking?", message: <>Booking <b>{b.reference}</b> for <b>{b.customerName}</b> and its history will be permanently removed. This can&apos;t be undone.</>, confirmLabel: "Delete booking" }}
+                          >
                               <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6" /></svg>
-                            </ConfirmButton>
-                          </form>
+                          </ActionButton>
                         )}
                       </div>
                     </td>

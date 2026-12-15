@@ -115,11 +115,11 @@ export async function updateBookingAction(_: ActionState, form: FormData): Promi
 export async function deleteBookingAction(form: FormData) {
   await requireUser("admin");
   const id = z.string().uuid().parse(form.get("id"));
-  await db().delete(bookings).where(eq(bookings.id, id));
+  const [gone] = await db().delete(bookings).where(eq(bookings.id, id)).returning({ reference: bookings.reference });
   revalidatePath("/admin/bookings");
   revalidatePath("/admin");
   // From the list we stay put (keeps filters/page); from the detail page the booking is gone, so go back to the list.
-  if (form.get("stay") !== "1") redirect("/admin/bookings");
+  if (form.get("stay") !== "1") redirect(`/admin/bookings?deleted=${encodeURIComponent(gone?.reference ?? "")}`);
 }
 
 const SOURCE_LABEL = { walk_in: "walk-in", phone: "phone", other: "staff" } as const;

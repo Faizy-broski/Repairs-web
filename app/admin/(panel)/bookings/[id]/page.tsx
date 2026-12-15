@@ -6,7 +6,8 @@ import { db } from "@/lib/db";
 import { bookingEvents, bookings, users } from "@/lib/schema";
 import { SITE } from "@/lib/site";
 import { deleteBookingAction } from "../../../actions";
-import { ConfirmButton } from "../../../ConfirmButton";
+import { ActionButton } from "../../../ui/ActionButton";
+import { FlashToast } from "../../../ui/toast";
 import { getAdmin } from "../../../session";
 import { fmt, StatusBadge } from "../../StatusBadge";
 import { UpdateForm } from "./UpdateForm";
@@ -36,7 +37,13 @@ export default async function BookingDetail({ params, searchParams }: { params: 
   return (
     <>
       <Link className="adm-back" href="/admin/bookings">← All bookings</Link>
-      {created && <p className="adm-msg" style={{ margin: "0 0 14px", fontWeight: 600 }}>Booking {b.reference} created.{b.email ? "" : " No email given: give the customer this reference for their receipt."}</p>}
+      {created && (
+        <FlashToast
+          message={`Booking ${b.reference} created.${b.email ? "" : " No email given: give the customer this reference."}`}
+          ms={b.email ? 4000 : 8000}
+          clear={["created"]}
+        />
+      )}
       <div className="adm-h">
         <div>
           <h1>{b.reference} <StatusBadge s={b.status} /></h1>
@@ -91,10 +98,14 @@ export default async function BookingDetail({ params, searchParams }: { params: 
           {me.role === "admin" && (
             <div className="adm-card">
               <h2>Danger zone</h2>
-              <form action={deleteBookingAction}>
-                <input type="hidden" name="id" value={b.id} />
-                <ConfirmButton className="adm-btn danger" message={`Delete booking ${b.reference} permanently? This can't be undone.`}>Delete booking permanently</ConfirmButton>
-              </form>
+              <ActionButton
+                action={deleteBookingAction}
+                fields={{ id: b.id }}
+                className="adm-btn danger"
+                confirm={{ title: "Delete this booking?", message: <>Booking <b>{b.reference}</b> for <b>{b.customerName}</b> and its history will be permanently removed. This can&apos;t be undone.</>, confirmLabel: "Delete booking" }}
+              >
+                Delete booking permanently
+              </ActionButton>
             </div>
           )}
         </div>
