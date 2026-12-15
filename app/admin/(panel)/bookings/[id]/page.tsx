@@ -6,6 +6,7 @@ import { db } from "@/lib/db";
 import { bookingEvents, bookings, users } from "@/lib/schema";
 import { SITE } from "@/lib/site";
 import { deleteBookingAction } from "../../../actions";
+import { ConfirmButton } from "../../../ConfirmButton";
 import { getAdmin } from "../../../session";
 import { fmt, StatusBadge } from "../../StatusBadge";
 import { UpdateForm } from "./UpdateForm";
@@ -92,7 +93,7 @@ export default async function BookingDetail({ params, searchParams }: { params: 
               <h2>Danger zone</h2>
               <form action={deleteBookingAction}>
                 <input type="hidden" name="id" value={b.id} />
-                <button className="adm-btn danger" type="submit">Delete booking permanently</button>
+                <ConfirmButton className="adm-btn danger" message={`Delete booking ${b.reference} permanently? This can't be undone.`}>Delete booking permanently</ConfirmButton>
               </form>
             </div>
           )}

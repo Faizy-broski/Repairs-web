@@ -1,7 +1,8 @@
 import { asc } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { users } from "@/lib/schema";
-import { toggleUserAction } from "../../actions";
+import { deleteUserAction, toggleUserAction } from "../../actions";
+import { ConfirmButton } from "../../ConfirmButton";
 import { getAdmin } from "../../session";
 import { fmt } from "../StatusBadge";
 import { NewUserForm, PasswordForm } from "./Forms";
@@ -28,13 +29,19 @@ export default async function UsersPage() {
                     <td>{u.name}<small>{u.email}</small></td>
                     <td style={{ textTransform: "capitalize" }}>{u.role}</td>
                     <td>{u.active ? <span className="badge ready">Active</span> : <span className="badge cancelled">Disabled</span>}</td>
-                    <td>{fmt(u.createdAt, false)}</td>
+                    <td style={{ whiteSpace: "nowrap" }}>{fmt(u.createdAt, false)}</td>
                     <td>
                       {u.id !== me.id && (
-                        <form action={toggleUserAction}>
-                          <input type="hidden" name="id" value={u.id} />
-                          <button className={`adm-btn ${u.active ? "danger" : "ghost"}`} type="submit">{u.active ? "Disable" : "Enable"}</button>
-                        </form>
+                        <div className="adm-row-act">
+                          <form action={toggleUserAction}>
+                            <input type="hidden" name="id" value={u.id} />
+                            <button className={`adm-btn sm ${u.active ? "danger" : "ghost"}`} type="submit">{u.active ? "Disable" : "Enable"}</button>
+                          </form>
+                          <form action={deleteUserAction}>
+                            <input type="hidden" name="id" value={u.id} />
+                            <ConfirmButton className="adm-btn sm danger" message={`Delete ${u.name} (${u.email})? They will no longer be able to sign in. This can't be undone.`}>Delete</ConfirmButton>
+                          </form>
+                        </div>
                       )}
                     </td>
                   </tr>

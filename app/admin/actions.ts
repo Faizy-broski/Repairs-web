@@ -117,7 +117,9 @@ export async function deleteBookingAction(form: FormData) {
   const id = z.string().uuid().parse(form.get("id"));
   await db().delete(bookings).where(eq(bookings.id, id));
   revalidatePath("/admin/bookings");
-  redirect("/admin/bookings");
+  revalidatePath("/admin");
+  // From the list we stay put (keeps filters/page); from the detail page the booking is gone, so go back to the list.
+  if (form.get("stay") !== "1") redirect("/admin/bookings");
 }
 
 const SOURCE_LABEL = { walk_in: "walk-in", phone: "phone", other: "staff" } as const;
@@ -211,6 +213,15 @@ export async function toggleUserAction(form: FormData) {
   const [u] = await db().select({ active: users.active }).from(users).where(and(eq(users.id, id), ne(users.id, me.id))).limit(1);
   if (!u) return;
   await db().update(users).set({ active: !u.active }).where(eq(users.id, id));
+  revalidatePath("/admin/users");
+}
+
+export async function deleteUserAction(form: FormData) {
+  const me = await requireUser("admin");
+  const id = z.string().uuid().parse(form.get("id"));
+  if (id === me.id) return; // never delete yourself; you stay as at least one admin
+  // Bookings assigned to them and timeline entries they made are kept (their links become empty).
+  await db().delete(users).where(and(eq(users.id, id), ne(users.id, me.id)));
   revalidatePath("/admin/users");
 }
 

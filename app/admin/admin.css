@@ -86,3 +86,13 @@
 .pw-eye:hover{color:var(--p1);background:var(--sky)}
 .pw-eye svg{width:19px;height:19px}
 .login-card .pw-eye{width:36px;padding:0;margin:0;border-radius:9px;box-shadow:none}
+
+/* Row action icons (bookings list) */
+.adm-table th.adm-act-h{text-align:right}
+.adm-row-act{display:flex;gap:6px;justify-content:flex-end}
+.adm-row-act form{margin:0}
+.adm-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;padding:0;transition:border-color .2s,color .2s,background .2s}
+.adm-icon:hover{border-color:var(--blue);color:var(--blue);background:var(--sky)}
+.adm-icon.del:hover{border-color:#f3b4b8;color:#c10f19;background:#fff1f2}
+.adm-icon:focus-visible{outline:3px solid rgba(var(--p3-rgb),.4);outline-offset:2px}
+.adm-btn.sm{padding:7px 13px;font-size:13px;border-radius:8px}
