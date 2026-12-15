@@ -22,7 +22,8 @@ export const bookingSchema = z.object({
     .refine((v) => !v || /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(v), "Invalid date"),
   contactPref: z.enum(CONTACT_PREFS).default("Phone call"),
   // honeypot — must stay empty
-  company: z.string().max(0).optional().or(z.literal("")),
+  // Field name is deliberately meaningless so browser autofill never fills it.
+  hp_x7: z.string().max(0).optional().or(z.literal("")),
 });
 export type BookingInput = z.input<typeof bookingSchema>;
 

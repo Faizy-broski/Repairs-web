@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
   const parsed = bookingSchema.safeParse(body);
   if (!parsed.success) {
     // Honeypot filled → pretend success so bots learn nothing.
-    if (body && typeof body.company === "string" && body.company.length > 0) {
+    if (body && typeof body.hp_x7 === "string" && body.hp_x7.length > 0) {
       return NextResponse.json({ reference: `${SITE.refPrefix}-000000` });
     }
     const fields: Record<string, string[]> = {};

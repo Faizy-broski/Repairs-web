@@ -42,7 +42,7 @@ export function BookingForm() {
         setState({ kind: "error", message: json.error || `Something went wrong. Please call us on ${SITE.phone}.`, fields: json.fields });
         return;
       }
-      setState({ kind: "ok", reference: json.reference, name: data.name, email: data.email, emailed: json.emailed !== false });
+      setState({ kind: "ok", reference: json.reference, name: data.name, email: data.email, emailed: json.emailed === true });
       setShowPopup(true);
       formRef.current?.reset();
       setService("");
@@ -83,7 +83,9 @@ export function BookingForm() {
       </div>
       <textarea name="issue" placeholder="Tell us about your device issue..." required minLength={10} aria-label="Describe the issue" />
       {/* honeypot: hidden from people, filled by bots */}
-      <input name="company" className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <div style={{ display: "none" }} aria-hidden="true">
+        <input name="hp_x7" tabIndex={-1} autoComplete="off" defaultValue="" />
+      </div>
       <button className="send" type="submit" disabled={state.kind === "sending"}>
         {state.kind === "sending" ? "Sending…" : "Book My Repair"}
       </button>
