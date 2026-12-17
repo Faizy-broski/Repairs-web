@@ -81,7 +81,7 @@ export function BookingForm({ compact = false, formId = "form" }: { compact?: bo
     return () => document.removeEventListener("click", onClick);
   }, []);
 
-  const brandName = brand === "Other" ? otherBrand.trim() : brand;
+  const brandName = brand === "Other" || device === "Other" ? otherBrand.trim() : brand;
   const ok = [
     device !== "",
     brandName.length >= 2,
@@ -168,7 +168,15 @@ export function BookingForm({ compact = false, formId = "form" }: { compact?: bo
         </fieldset>
       )}
 
-      {step === 1 && device && (
+      {step === 1 && device === "Other" && (
+        <fieldset className="wz-pane">
+          <legend>What device is it?</legend>
+          <input value={otherBrand} onChange={(e) => setOtherBrand(e.target.value)} placeholder="e.g. Smartwatch, Drone, Speaker" aria-label="Device" autoFocus />
+          <input value={model} onChange={(e) => setModel(e.target.value)} placeholder="Brand and model, if you know it" aria-label="Brand and model (optional)" />
+        </fieldset>
+      )}
+
+      {step === 1 && device && device !== "Other" && (
         <fieldset className="wz-pane">
           <legend>Which brand is your {device.split(" ")[0].toLowerCase()}?</legend>
           <div className="wz-grid brands">
