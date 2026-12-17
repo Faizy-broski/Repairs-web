@@ -58,6 +58,10 @@ export type Brand = {
   heroCards: { tag: string; title: [string, string, string?]; text: string; service?: string }[];
   footerServices: string[];
   stats: { hero: [number, string, string][]; about: [number, string, string][] };
+  /** Google Business rating, shown in the hero and the reviews section */
+  google: { rating: number; count: number; url: string };
+  /** real Google reviews, copied from the shop's Google Business profile */
+  reviews: { name: string; stars: number; text: string }[];
 };
 
 /* ---------- icons ---------- */
@@ -137,9 +141,21 @@ const fcl: Brand = {
   ],
   footerServices: ["Mobile Repair", "Tablet Repair", "iPad Repair", "Laptop Repair", "Device Unlocking", "Buy & Sell"],
   stats: {
-    hero: [[2, "M+", "Repairs"], [590, "K+", "Happy Clients"]],
-    about: [[2, "M+", "Devices Repaired"], [590, "K+", "Happy Customers"], [7, " days", "Open Every Week"], [99, "%", "Success Rate"]],
+    hero: [[4.8, "★", "Google Rating"], [102, "+", "Google Reviews"]],
+    about: [[4.8, "★", "Google Rating"], [102, "+", "Google Reviews"], [7, " days", "Open Every Week"]],
   },
+  google: {
+    rating: 4.8,
+    count: 102,
+    url: "https://www.google.com/maps/search/?api=1&query=FCL+Tech+Repair+Center+60+Goring+Rd+Worthing",
+  },
+  reviews: [
+    { name: "Monika Chlebna", stars: 5, text: "Excellent service! Shahzaib repaired my mobile phone, which had a broken screen and needed a new battery. His technical expertise saved me money and protected the important information stored on my phone, as otherwise I would have had to buy a new one. I highly recommend him. Thank you, Shahzaib!" },
+    { name: "Ciaran Mac Giolla Uidir", stars: 5, text: "What a great find this shop is! An unassuming little shop in Goring, but absolutely brilliant service! Replaced my glass screen protector on my Samsung A55 5G in minutes, and with great skill. And significantly less expensive than anywhere else that I've had the same job done, in the Worthing/Goring area. I can't recommend them enough!" },
+    { name: "Aaron Alleyne-Wake", stars: 5, text: "I was having issues with the charging port on my Samsung Galaxy S24 Ultra and as I was passing, I popped in to see what could be done with it. Shahzaib was able to rectify it quickly and £20 later the issue was gone with no new parts required - one very happy customer. My only regret is that I didn't go to him sooner!" },
+    { name: "Alan Beech", stars: 5, text: "All the shops I deal with this is the best for customer service. If I have any technical problems they are always dealt with. You cannot beat their customer service. They are the best. You must go to their shop and experience this." },
+    { name: "Graham Bettelley", stars: 5, text: "The motherboard on my wife's iPhone had burnt out and all data had been lost. However Nazir spent about an hour transferring information from her iPad to the new phone she had bought from him. He was so patient and kind. We are very grateful to Nazir and would thoroughly recommend him." },
+  ],
 };
 
 /* ---------- Infinity Phones & Vapes (Dudley) ---------- */
@@ -204,9 +220,20 @@ const infinity: Brand = {
   footerServices: ["Screen Repair", "Battery Replacement", "Tablet & iPad Repair", "MacBook & Laptop Repair", "Console Repair", "Buy & Sell"],
   // TODO: add real figures from the shop (e.g. [5, "K+", "Devices Repaired"]). An empty list hides the stats row.
   stats: {
-    hero: [[20, "+", "Repair Services"]],
+    hero: [[4.5, "★", "Google Rating"], [20, "+", "Repair Services"]],
     about: [],
   },
+  google: {
+    rating: 4.5,
+    count: 30,
+    url: "https://www.google.com/maps/search/?api=1&query=Infinity+Phones+%26+Vapes+28+High+St+Dudley",
+  },
+  reviews: [
+    { name: "Sarmed", stars: 5, text: "Honestly, one of the best shops I've been to! The customer service was 10/10 from start to finish. They have everything you could need — watches, phones, vapes and loads more. The staff were really friendly, helpful and made the whole experience easy. Definitely recommend this place!" },
+    { name: "S", stars: 5, text: "Excellent, efficient, fast & friendly service from this lovely family run phone shop. My phone had water for at least 4 days and he spent 2 days double drying it out and making sure it was in perfect condition for such an affordable price. Thank you" },
+    { name: "Jerycia Liana", stars: 5, text: "Really large shop with a variety of things - ranging from phone accessories, to games for kids to vaping and smoking equipment. Karan is a lovely man and greeted me immediately when I came in. He was so kind and was a lovely person." },
+    { name: "Athena Bishop", stars: 5, text: "My regular guy, won't go anywhere else. The guy running the shop is so sound and cheery, always cheerful and friendly. Amazing people, amazing service, helpful people and that's why it's my number 1 place." },
+  ],
 };
 
 export const BRANDS: Record<string, Brand> = { fcl, infinity };

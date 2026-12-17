@@ -24,6 +24,7 @@ function hidePre() {
 function counters() {
   $$("[data-count]").forEach((el) => {
     const n = +(el.dataset.count || 0);
+    const dp = (el.dataset.count || "").split(".")[1]?.length ?? 0;
     const o = { t: 0 };
     const inHero = el.closest(".hero");
     gsap.to(o, {
@@ -31,7 +32,7 @@ function counters() {
       duration: 2.2,
       ease: "power2.out",
       scrollTrigger: inHero ? undefined : { trigger: el, start: "top 92%" },
-      onUpdate: () => { el.textContent = String(Math.round(o.t)); },
+      onUpdate: () => { el.textContent = o.t.toFixed(dp); },
     });
   });
 }

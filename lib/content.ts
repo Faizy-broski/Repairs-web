@@ -21,12 +21,6 @@ export const STEPS: [string, string, string][] = [
 ];
 
 // Placeholder reviews from the design — replace with real customer reviews.
-export const REVIEWS = Array.from({ length: 6 }, () => ({
-  text: "Superb shop! Problem solved in 10 minutes. Excellent behaviour too. Highly recommend this place for any mobile repairs.",
-  name: "Nandu",
-  date: "27 Nov 2024",
-}));
-
 export const FAQ: [string, string][] = [
   ["How long does a repair take?", "Most screen and battery repairs are done the same day, often within a few hours. More complex faults, such as water damage or board repairs, can take longer — we’ll give you a time when we diagnose your device."],
   ["Do you use original parts?", "We use genuine or high-quality parts and will tell you which option applies to your repair before we start."],

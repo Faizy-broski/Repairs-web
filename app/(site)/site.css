@@ -458,3 +458,8 @@ footer ul a{transition:color .25s,padding .25s}footer ul a:hover{color:var(--blu
 .cgrid{grid-template-columns:1.15fr .85fr;align-items:stretch}
 .cgrid .map{height:auto;min-height:440px}
 @media(max-width:900px){.cgrid{grid-template-columns:1fr}.cgrid .map{min-height:300px}}
+
+/* ---------- Google rating summary under the reviews ---------- */
+.gsum{position:relative;text-align:center;font-size:15px;color:var(--muted);margin-top:22px;padding:0 20px}
+.gsum b{color:var(--ink);font-size:18px}.gsum .st{color:#fbbc04;letter-spacing:1px}
+.gsum a{color:var(--p1);font-weight:600;text-decoration:underline;text-underline-offset:3px}

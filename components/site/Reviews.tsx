@@ -1,7 +1,9 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { W } from "@/components/anim/Split";
-import { REVIEWS } from "@/lib/content";
+import { BRAND } from "@/lib/brands";
+
+const REVIEWS = BRAND.reviews;
 
 export function Reviews() {
   const track = useRef<HTMLDivElement>(null);
@@ -52,12 +54,11 @@ export function Reviews() {
         {REVIEWS.map((r, i) => (
           <div className={`rc${i === cur ? " act" : ""}`} key={i}>
             <span className="qm">”</span>
-            <div className="st">★★★★★</div>
+            <div className="st" aria-label={`${r.stars} out of 5 stars`}>{"★".repeat(r.stars)}</div>
             <q>{r.text}</q>
             <div className="who">
               <span className="av">{r.name[0]}</span>
-              <div>{r.name}<small>{r.date}</small></div>
-              <span className="ver">● Verified</span>
+              <div>{r.name}<small>Google review</small></div>
             </div>
           </div>
         ))}
@@ -71,7 +72,10 @@ export function Reviews() {
           <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.6" strokeLinecap="round"><path d="m9 18 6-6-6-6" /></svg>
         </button>
       </div>
-      <p className="note">Sample reviews from the design — replace with real customer reviews.</p>
+      <p className="gsum">
+        <b>{BRAND.google.rating.toFixed(1)}</b> <span className="st">★★★★★</span> from {BRAND.google.count} reviews on Google ·{" "}
+        <a href={BRAND.google.url} target="_blank" rel="noopener noreferrer">Read all reviews</a>
+      </p>
     </section>
   );
 }
