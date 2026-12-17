@@ -3,6 +3,7 @@ import { W } from "@/components/anim/Split";
 import { BRAND } from "@/lib/brands";
 import { ArrowUpRight, PhoneSvg } from "./Icon";
 import { WhatsAppSvg } from "./StickyContact";
+import { BookingForm } from "./BookingForm";
 
 const CARD_IMG = ["/img/card-unlock.jpg", "/img/card-repair.jpg", "/img/card-deals.jpg"];
 const bg = (u: string) => ({ "--img": `url(${u})` }) as CSSProperties;
@@ -33,12 +34,14 @@ export function Hero() {
               </div>
             )}
           </div>
-          <div className="pwrap" id="pwrap">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="phone" id="phone" src="/img/phone.png" alt="Smartphone with a cracked screen" />
-            <span className="pill" style={{ left: "4%", top: "10%" }}>Mobile Repair</span>
-            <span className="pill" style={{ left: "14%", top: "18%" }}>Laptop Repair</span>
-            <span className="pill" style={{ left: "5%", top: "26%" }}>Buy &amp; Sell</span>
+          <div className="hright">
+            <div className="pwrap" id="pwrap" aria-hidden="true">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="phone" id="phone" src="/img/phone.png" alt="" />
+            </div>
+            <div className="hform" id="book">
+              <BookingForm compact />
+            </div>
           </div>
         </div>
         <div className="cards" id="hcards">

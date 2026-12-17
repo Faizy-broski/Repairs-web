@@ -33,7 +33,7 @@ const BRANDS: Record<Device, string[]> = {
 const STEPS = ["Device", "Brand", "Issue", "Details"];
 const STEP_OF: Record<string, number> = { deviceType: 0, brandModel: 1, serviceType: 2, issue: 2, preferredAt: 2 };
 
-export function BookingForm({ compact = false }: { compact?: boolean }) {
+export function BookingForm({ compact = false, formId = "form" }: { compact?: boolean; formId?: string }) {
   const [state, setState] = useState<State>({ kind: "idle" });
   const [step, setStep] = useState(0);
   const [device, setDevice] = useState<Device | "">("");
@@ -116,7 +116,7 @@ export function BookingForm({ compact = false }: { compact?: boolean }) {
   const pick = (active: boolean) => `wz-tile${active ? " on" : ""}`;
 
   return (
-    <form className={`form wz${compact ? " compact" : ""}`} id="form" onSubmit={submit} noValidate>
+    <form className={`form wz${compact ? " compact" : ""}`} id={formId} onSubmit={submit} noValidate>
       <div className="fhead">
         <h3>{compact ? "Get a Free Repair Quote" : "Book a Repair"}</h3>
         <p>Four quick steps. We&apos;ll get back to you with a price.</p>

@@ -18,8 +18,8 @@ export function Contact() {
             <iframe loading="lazy" title={`${SITE.name} on Google Maps`} referrerPolicy="no-referrer-when-downgrade" src={SITE.mapEmbed} />
             <div className="mlab"><b>{SITE.name}</b>{SITE.street}, {SITE.town} {SITE.postcode}<br /><a href={SITE.mapLink} target="_blank" rel="noopener noreferrer">Open in Google Maps →</a></div>
           </div>
-          <div className="cform" id="book">
-            <BookingForm compact />
+          <div className="cform" id="quote">
+            <BookingForm compact formId="contact-form" />
           </div>
           <div id="cinfo">
             <h3>Contact Information</h3>
