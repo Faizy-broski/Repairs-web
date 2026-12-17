@@ -475,3 +475,35 @@ footer ul a{transition:color .25s,padding .25s}footer ul a:hover{color:var(--blu
 .cgrid #cinfo{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:6px 30px;align-items:start}
 .cgrid #cinfo h3,.cgrid #cinfo .urg{grid-column:1/-1}
 @media(max-width:900px){.cgrid{grid-template-columns:1fr}}
+
+/* ---------- 4-step booking form ---------- */
+.wz fieldset{border:0;margin:0;padding:0;min-width:0}
+.wz legend{font-weight:600;font-size:16px;margin-bottom:12px;color:var(--ink);padding:0}
+.wz-steps{list-style:none;display:flex;gap:6px;margin:0 0 20px;padding:0;counter-reset:none}
+.wz-steps li{flex:1;position:relative}
+.wz-steps li+li::before{content:"";position:absolute;left:-6px;right:calc(100% - 0px);top:17px;height:2px}
+.wz-steps button{width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:0;font:inherit;color:var(--muted);cursor:pointer}
+.wz-steps button:disabled{cursor:default;opacity:.55}
+.wz-steps b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:14px;border:2px solid var(--line);background:#fff;color:var(--muted);transition:background .25s,border-color .25s,color .25s}
+.wz-steps span{font-size:12px;font-weight:500}
+.wz-steps .done b{border-color:var(--p1);color:var(--p1)}
+.wz-steps .cur b{background:var(--p1);border-color:var(--p1);color:#fff;box-shadow:0 6px 16px rgba(var(--p1-rgb),.35)}
+.wz-steps .cur span{color:var(--ink);font-weight:600}
+.wz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.wz-grid.issues{grid-template-columns:repeat(2,1fr);max-height:300px;overflow:auto;padding:2px}
+.wz-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:92px;padding:12px 8px;border:1.5px solid var(--line);border-radius:14px;background:#f5f7fb;color:var(--ink);font:inherit;font-size:13.5px;font-weight:500;text-align:center;line-height:1.3;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s,transform .2s}
+.wz-tile svg{width:30px;height:30px;color:var(--p1)}
+.wz-tile:hover{border-color:rgba(var(--p1-rgb),.5);background:#fff;transform:translateY(-2px)}
+.wz-tile.on{border-color:var(--p1);background:#fff;box-shadow:0 0 0 3px rgba(var(--p1-rgb),.16)}
+.wz-grid.brands .wz-tile,.wz-grid.issues .wz-tile{min-height:52px}
+.wz-when{display:block}.wz-when span{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.wz-sum{font-size:13px;color:var(--muted);background:#f5f7fb;border-radius:10px;padding:10px 14px;margin:2px 0 10px}
+.wz-nav{display:flex;gap:10px;margin-top:4px}
+.wz-nav .send{flex:1;margin:0}
+.wz-nav .send:disabled{opacity:.5;cursor:not-allowed;animation:none}
+.wz-back{flex:0 0 auto;padding:0 22px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.wz-back:hover{border-color:var(--p1);color:var(--p1)}
+@media(max-width:520px){.wz-grid{grid-template-columns:repeat(2,1fr)}.wz-grid.issues{grid-template-columns:1fr 1fr;max-height:260px}.wz-steps span{font-size:11px}}
+.wz legend small{font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}
+.wz-tile.on::after{content:"✓";position:absolute;top:6px;right:8px;width:18px;height:18px;border-radius:50%;background:var(--p1);color:#fff;font-size:11px;line-height:18px;text-align:center}
+.wz-tile{position:relative}
