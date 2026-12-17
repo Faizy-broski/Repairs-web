@@ -555,3 +555,4 @@ footer ul a{transition:color .25s,padding .25s}footer ul a:hover{color:var(--blu
 .form.compact .wz-nav .send,.form.compact .wz-back{min-height:44px;padding-top:0;padding-bottom:0}
 .form.compact .wz-nav{margin-top:6px}
 @media(max-width:400px){.wz-extra{grid-template-columns:1fr;gap:0}}
+@media(max-width:520px){.form.compact .wz .fr:first-of-type{grid-template-columns:1fr 1fr;gap:8px}.form.compact{padding:18px 16px 14px}}
