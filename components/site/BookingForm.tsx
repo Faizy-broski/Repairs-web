@@ -190,7 +190,7 @@ export function BookingForm({ compact = false, formId = "form" }: { compact?: bo
       {step === 3 && (
         <fieldset className="wz-pane">
           <legend>Your details</legend>
-          <div className="fr">
+          <div className="fr names">
             <input value={first} onChange={(e) => setFirst(e.target.value)} placeholder="First Name" required aria-label="First name" autoComplete="given-name" />
             <input value={last} onChange={(e) => setLast(e.target.value)} placeholder="Last Name" aria-label="Last name" autoComplete="family-name" />
           </div>
