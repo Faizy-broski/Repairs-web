@@ -28,8 +28,10 @@ const BRANDS: Record<Device, string[]> = {
   "Laptop / MacBook": ["Apple", "HP", "Dell", "Lenovo", "Asus", "Acer", "Microsoft", "Other"],
   PC: ["Custom build", "HP", "Dell", "Lenovo", "Acer", "Other"],
   "Games Console": ["PlayStation", "Xbox", "Nintendo", "Other"],
-  Other: ["Other"],
+  Other: [],
 };
+// "Other" device: every brand above, then "Other" to type one in
+BRANDS.Other = [...new Set(Object.values(BRANDS).flat().filter((b) => b !== "Other" && b !== "Custom build")), "Other"];
 // Which repairs make sense for which device, matched on the service name so it works for every brand's list.
 // A service that matches no rule (screen, battery, water damage, data recovery…) is shown for every device.
 const PH: Device[] = ["Phone", "Tablet / iPad"];
@@ -83,12 +85,12 @@ export function BookingForm({ compact = false, formId = "form" }: { compact?: bo
   }, []);
 
   const isOther = device === "Other";
-  const brandName = brand === "Other" || isOther ? otherBrand.trim() : brand;
+  const brandName = brand === "Other" ? otherBrand.trim() : brand;
   // for "Other" the typed device leads, then the brand and model if given
   const brandModel = [isOther ? otherDevice.trim() : "", brandName, model.trim()].filter(Boolean).join(" ");
   const ok = [
     device !== "" && (!isOther || otherDevice.trim().length >= 2),
-    isOther || brandName.length >= 2,
+    brandName.length >= 2,
     services.length > 0 && (!services.includes("Other") || otherIssue.trim().length >= 2),
     first.trim().length >= 1 && /\S+@\S+\.\S+/.test(email) && phone.replace(/\D/g, "").length >= 7,
   ];
@@ -174,17 +176,9 @@ export function BookingForm({ compact = false, formId = "form" }: { compact?: bo
         </fieldset>
       )}
 
-      {step === 1 && isOther && (
+      {step === 1 && device && (
         <fieldset className="wz-pane">
-          <legend>Which brand is your {otherDevice.trim().toLowerCase() || "device"}?</legend>
-          <input value={otherBrand} onChange={(e) => setOtherBrand(e.target.value)} placeholder="Brand, if you know it" aria-label="Brand (optional)" autoFocus />
-          <input value={model} onChange={(e) => setModel(e.target.value)} placeholder="Model, if you know it" aria-label="Model (optional)" />
-        </fieldset>
-      )}
-
-      {step === 1 && device && !isOther && (
-        <fieldset className="wz-pane">
-          <legend>Which brand is your {device.split(" ")[0].toLowerCase()}?</legend>
+          <legend>Which brand is your {(isOther ? otherDevice.trim() : device.split(" ")[0]).toLowerCase()}?</legend>
           <div className="wz-grid brands">
             {BRANDS[device].map((b) => (
               <button type="button" key={b} className={pick(brand === b)} aria-pressed={brand === b} onClick={() => setBrand(b)}>
@@ -193,9 +187,9 @@ export function BookingForm({ compact = false, formId = "form" }: { compact?: bo
             ))}
           </div>
           {brand === "Other" && (
-            <input value={otherBrand} onChange={(e) => setOtherBrand(e.target.value)} placeholder="Type the brand" aria-label="Brand" />
+            <input value={otherBrand} onChange={(e) => setOtherBrand(e.target.value)} placeholder="Type the brand" aria-label="Brand" autoFocus />
           )}
-          <input value={model} onChange={(e) => setModel(e.target.value)} placeholder="Model, if you know it (e.g. iPhone 13, Galaxy S24)" aria-label="Model (optional)" />
+          <input value={model} onChange={(e) => setModel(e.target.value)} placeholder={isOther ? "Model, if you know it" : "Model, if you know it (e.g. iPhone 13, Galaxy S24)"} aria-label="Model (optional)" />
         </fieldset>
       )}
 
