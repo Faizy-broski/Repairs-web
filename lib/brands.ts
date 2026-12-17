@@ -190,8 +190,8 @@ const infinity: Brand = {
   ],
   logo: "/brands/infinity/logo.png",
   logoWhite: "/brands/infinity/logo-white.png",
-  shopImage: "/brands/infinity/shop.jpg", // TODO: replace with a photo of the Dudley shop
-  shopAlt: "Infinity Phones repair bench, 28 High Street, Dudley",
+  shopImage: "/brands/infinity/shop.jpg",
+  shopAlt: "Infinity shopfront at 28 High Street, Dudley",
   siteUrl: "https://infinityrepairshop.co.uk",
   description:
     "Phone, tablet, laptop, MacBook and games console repairs in Dudley. Cracked screens, batteries, water damage, data recovery, unlocking, buy & sell. Book online.",
