@@ -549,3 +549,9 @@ footer ul a{transition:color .25s,padding .25s}footer ul a:hover{color:var(--blu
 .form.compact input[type=datetime-local]{min-height:42px}
 .form.compact input,.form.compact select{padding:10px 14px;margin-bottom:8px}
 .form.compact .wz-nav .send,.form.compact .wz-back{min-height:46px}
+.wz-extra{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wz-extra textarea{width:100%}
+.form.compact .wz-extra textarea{height:42px;min-height:42px;margin-bottom:8px}
+.form.compact .wz-nav .send,.form.compact .wz-back{min-height:44px;padding-top:0;padding-bottom:0}
+.form.compact .wz-nav{margin-top:6px}
+@media(max-width:400px){.wz-extra{grid-template-columns:1fr;gap:0}}

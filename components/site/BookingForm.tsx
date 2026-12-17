@@ -174,11 +174,16 @@ export function BookingForm({ compact = false, formId = "form" }: { compact?: bo
               </button>
             ))}
           </div>
-          <textarea value={issue} onChange={(e) => setIssue(e.target.value)} placeholder="Anything else we should know? (optional)" aria-label="Describe the issue (optional)" />
-          <label className="wz-when">
-            <span>Preferred drop-off (optional)</span>
-            <input type="datetime-local" min={today} value={when} onChange={(e) => setWhen(e.target.value)} />
-          </label>
+          <div className="wz-extra">
+            <label className="wz-when">
+              <span>Notes (optional)</span>
+              <textarea value={issue} onChange={(e) => setIssue(e.target.value)} placeholder="Anything else?" />
+            </label>
+            <label className="wz-when">
+              <span>Drop-off (optional)</span>
+              <input type="datetime-local" min={today} value={when} onChange={(e) => setWhen(e.target.value)} />
+            </label>
+          </div>
         </fieldset>
       )}
 
