@@ -237,10 +237,12 @@ const infinity: Brand = {
     url: "https://www.google.com/maps/search/?api=1&query=Infinity+Phones+%26+Vapes+28+High+St+Dudley",
   },
   reviews: [
-    { name: "Sarmed", stars: 5, text: "Honestly, one of the best shops I've been to! The customer service was 10/10 from start to finish. They have everything you could need — watches, phones, vapes and loads more. The staff were really friendly, helpful and made the whole experience easy. Definitely recommend this place!" },
+    { name: "Sarmed", stars: 5, text: "Honestly, one of the best shops I've been to! The customer service was 10/10 from start to finish. They have everything you could need — watches, phones, vapes and loads more. The staff were really friendly, helpful and made the whole experience easy. 10/10 experience, 5-star customer service. I'll definitely be coming back again!" },
+    { name: "Jerycia Liana", stars: 5, text: "Really large shop with a variety of things - ranging from phone accessories, to games for kids to vaping and smoking equipment. Karan is a lovely man and greeted me immediately when I came in. Worked really fast and only charged me £10 to change the battery in my Michael Kors watch. Will come back. Definitely recommend." },
+    { name: "Japz", stars: 5, text: "A brilliant, well maintained, managed and mannered store. Screen fixing charges are affordable and given at a reasonable rate. The owner is a very polite, friendly and respectful person, as is his son. They all know their stuff and know how to treat customers right. Overall no complaints and brilliant." },
     { name: "S", stars: 5, text: "Excellent, efficient, fast & friendly service from this lovely family run phone shop. My phone had water for at least 4 days and he spent 2 days double drying it out and making sure it was in perfect condition for such an affordable price. Thank you" },
-    { name: "Jerycia Liana", stars: 5, text: "Really large shop with a variety of things - ranging from phone accessories, to games for kids to vaping and smoking equipment. Karan is a lovely man and greeted me immediately when I came in. He was so kind and was a lovely person." },
-    { name: "Athena Bishop", stars: 5, text: "My regular guy, won't go anywhere else. The guy running the shop is so sound and cheery, always cheerful and friendly. Amazing people, amazing service, helpful people and that's why it's my number 1 place." },
+    { name: "Athena Bishop", stars: 5, text: "My regular guy, won't go anywhere else. The guy running the shop is so sound and cheery, knows his vapes like second nature and suggests stock accordingly. Always cheerful and friendly, so much so, I invited him to my wedding. Amazing people, amazing service, and that's why it's my number 1 place." },
+    { name: "Sue Fox", stars: 5, text: "I received a high level of service by the friendly and knowledgeable staff. I was pleasantly surprised by the vast array of stock held in store. Highly recommended to anyone wishing to purchase not only phones & phone accessories but also watches, vapes/vape juices and much much more." },
   ],
 };
 
