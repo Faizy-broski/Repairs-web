@@ -158,6 +158,8 @@ const fcl: Brand = {
     { name: "Aaron Alleyne-Wake", stars: 5, text: "I was having issues with the charging port on my Samsung Galaxy S24 Ultra and as I was passing, I popped in to see what could be done with it. Shahzaib was able to rectify it quickly and £20 later the issue was gone with no new parts required - one very happy customer. My only regret is that I didn't go to him sooner!" },
     { name: "Alan Beech", stars: 5, text: "All the shops I deal with this is the best for customer service. If I have any technical problems they are always dealt with. You cannot beat their customer service. They are the best. You must go to their shop and experience this." },
     { name: "Graham Bettelley", stars: 5, text: "The motherboard on my wife's iPhone had burnt out and all data had been lost. However Nazir spent about an hour transferring information from her iPad to the new phone she had bought from him. He was so patient and kind. We are very grateful to Nazir and would thoroughly recommend him." },
+    { name: "Fran Bramham", stars: 5, text: "I thought I'd lost all my data on my old laptop. Devastated. FCL came to my rescue. With some lateral thinking, all was restored on another laptop. So grateful. Fully recommend the excellent service and incredible value. Thank you FCL." },
+    { name: "N P", stars: 5, text: "My puppy chewed my laptop charger wire, and I had a very busy day of meetings the next day. The gentleman was kind, helpful and had a selection of options at different price points, which was amazing. He was really knowledgeable and managed to find a replacement charger for me. I would highly recommend." },
   ],
 };
 
