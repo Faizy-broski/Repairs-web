@@ -463,3 +463,5 @@ footer ul a{transition:color .25s,padding .25s}footer ul a:hover{color:var(--blu
 .gsum{position:relative;text-align:center;font-size:15px;color:var(--muted);margin-top:22px;padding:0 20px}
 .gsum b{color:var(--ink);font-size:18px}.gsum .st{color:#fbbc04;letter-spacing:1px}
 .gsum a{color:var(--p1);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.top .tmob{display:flex;align-items:center;gap:7px}
+@media(max-width:980px){.top .tmob{display:none}}

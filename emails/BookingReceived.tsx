@@ -35,7 +35,7 @@ export default function BookingReceived({ b }: { b: BookingEmailData }) {
       <Text style={s.label}>Issue</Text>
       <Text style={{ ...s.value, whiteSpace: "pre-wrap" as const }}>{b.issue}</Text>
       <Button href={`${siteUrl()}/track?ref=${b.reference}`} style={s.btn}>Track your repair</Button>
-      <Text style={{ ...s.p, marginTop: "20px" }}>Need it sooner? {BRAND.whatsapp ? "Call or WhatsApp" : "Call"} us on {BRAND.phone}.</Text>
+      <Text style={{ ...s.p, marginTop: "20px" }}>Need it sooner? {BRAND.whatsapp ? "Call or WhatsApp" : "Call"} us on {BRAND.phone}{BRAND.mobile ? ` or ${BRAND.mobile}` : ""}.</Text>
     </Layout>
   );
 }

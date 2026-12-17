@@ -40,7 +40,7 @@ export function Layout({ preview, children }: { preview: string; children: React
           <Section style={{ padding: "6px 32px 26px" }}>
             <Text style={{ fontSize: "12px", color: "#5b6270", lineHeight: "20px", margin: 0 }}>
               {BRAND.name} · {BRAND.street}, {BRAND.town} {BRAND.postcode}<br />
-              {BRAND.phone} · {BRAND.email}
+              {BRAND.phone}{BRAND.mobile ? ` · ${BRAND.mobile}` : ""} · {BRAND.email}
               {BRAND.hours ? <><br />{BRAND.hours.join(" · ")}</> : null}
             </Text>
           </Section>

@@ -33,6 +33,9 @@ export type Brand = {
   phone: string;
   phoneHref: string;
   whatsapp?: string;
+  /** second number (mobile), shown alongside the main phone */
+  mobile?: string;
+  mobileHref?: string;
   street: string;
   town: string;
   postcode: string;
@@ -168,6 +171,9 @@ const infinity: Brand = {
   notifyEmail: "support@infinityrepairshop.co.uk, infinity28dudley@gmail.com",
   phone: "01384 310429",
   phoneHref: "tel:+441384310429",
+  mobile: "07597 854142",
+  mobileHref: "tel:+447597854142",
+  whatsapp: "https://wa.me/447597854142",
   street: "28 High Street",
   town: "Dudley",
   postcode: "DY1 1PJ",

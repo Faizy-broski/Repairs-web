@@ -53,6 +53,7 @@ export function Footer() {
             <ul className="fc">
               <li><PinSvg />{SITE.address}</li>
               <li><PhoneSvg /><a href={SITE.phoneHref}>{SITE.phone}</a></li>
+              {SITE.mobile && <li><PhoneSvg /><a href={SITE.mobileHref}>{SITE.mobile}</a></li>}
               <li><MailSvg /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
             </ul>
           </div>

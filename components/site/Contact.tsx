@@ -19,7 +19,7 @@ export function Contact() {
           </div>
           <div id="cinfo">
             <h3>Contact Information</h3>
-            <div className="ci"><span className="ib"><PhoneSvg /></span><div><small>Phone</small><a href={SITE.phoneHref}><b>{SITE.phone}</b></a></div></div>
+            <div className="ci"><span className="ib"><PhoneSvg /></span><div><small>Phone</small><a href={SITE.phoneHref}><b>{SITE.phone}</b></a>{SITE.mobile && <><br /><a href={SITE.mobileHref}><b>{SITE.mobile}</b></a></>}</div></div>
             <div className="ci"><span className="ib"><MailSvg /></span><div><small>Email</small><a href={`mailto:${SITE.email}`}><b>{SITE.email}</b></a></div></div>
             <div className="ci"><span className="ib"><PinSvg /></span><div><small>Location</small><b>{SITE.address}</b></div></div>
             {SITE.hours && (

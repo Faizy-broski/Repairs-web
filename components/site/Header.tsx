@@ -30,6 +30,7 @@ export function Header() {
         <div className="wrap">
           <span className="hide"><MailSvg />{SITE.email}</span>
           <a href={SITE.phoneHref} style={{ display: "flex", alignItems: "center", gap: 7 }}><PhoneSvg />{SITE.phone}</a>
+          {SITE.mobile && <a className="tmob" href={SITE.mobileHref}><PhoneSvg />{SITE.mobile}</a>}
           <div className="soc" id="soc"><SocialLinks /></div>
         </div>
       </div>
