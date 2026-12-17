@@ -30,7 +30,7 @@ const jsonLd = {
   },
   ...(SITE.geo ? { geo: { "@type": "GeoCoordinates", latitude: SITE.geo.lat, longitude: SITE.geo.lng } } : {}),
   ...(SITE.openingHoursLd ? { openingHours: SITE.openingHoursLd } : {}),
-  makesOffer: SITE.services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s } })),
+  makesOffer: SITE.services.filter((s) => s !== "Other").map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s } })),
 };
 
 export default function Home() {

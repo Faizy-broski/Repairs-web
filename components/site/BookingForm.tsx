@@ -30,6 +30,24 @@ const BRANDS: Record<Device, string[]> = {
   "Games Console": ["PlayStation", "Xbox", "Nintendo", "Other"],
   Other: ["Other"],
 };
+// Which repairs make sense for which device, matched on the service name so it works for every brand's list.
+// A service that matches no rule (screen, battery, water damage, data recovery…) is shown for every device.
+const PH: Device[] = ["Phone", "Tablet / iPad"];
+const DEVICE_RULES: [RegExp, Device[]][] = [
+  [/^other$/i, [...DEVICE_TYPES]],
+  [/laptop|macbook/i, ["Laptop / MacBook"]],
+  [/\bpc\b/i, ["PC"]],
+  [/console/i, ["Games Console"]],
+  [/tablet & ipad repair/i, ["Tablet / iPad"]],
+  [/cracked screen|back glass|camera|headphone|unlock|mobiles|covers|buy & sell/i, PH],
+  [/charging port|battery|water|^screen repair$/i, [...PH, "Laptop / MacBook", "Games Console"]],
+  [/data recovery/i, [...PH, "Laptop / MacBook", "PC"]],
+];
+const fits = (s: string, d: Device | "") => {
+  if (!d || d === "Other") return true;
+  const rule = DEVICE_RULES.find(([re]) => re.test(s));
+  return rule ? rule[1].includes(d) : true;
+};
 const STEPS = ["Device", "Brand", "Issue", "Details"];
 const STEP_OF: Record<string, number> = { deviceType: 0, brandModel: 1, serviceType: 2, issue: 2, preferredAt: 2 };
 
@@ -42,6 +60,7 @@ export function BookingForm({ compact = false, formId = "form" }: { compact?: bo
   const [model, setModel] = useState("");
   const [services, setServices] = useState<string[]>([]);
   const [issue, setIssue] = useState("");
+  const [otherIssue, setOtherIssue] = useState("");
   const [when, setWhen] = useState("");
   const [first, setFirst] = useState("");
   const [last, setLast] = useState("");
@@ -66,7 +85,7 @@ export function BookingForm({ compact = false, formId = "form" }: { compact?: bo
   const ok = [
     device !== "",
     brandName.length >= 2,
-    services.length > 0,
+    services.length > 0 && (!services.includes("Other") || otherIssue.trim().length >= 2),
     first.trim().length >= 1 && /\S+@\S+\.\S+/.test(email) && phone.replace(/\D/g, "").length >= 7,
   ];
   const canGo = (i: number) => ok.slice(0, i).every(Boolean);
@@ -84,7 +103,7 @@ export function BookingForm({ compact = false, formId = "form" }: { compact?: bo
     const brandModel = [brandName, model.trim()].filter(Boolean).join(" ");
     const note = issue.trim();
     // several repairs can be picked; the first is stored as the service, the full list leads the notes
-    const list = services.join(", ");
+    const list = services.map((s) => (s === "Other" ? `Other: ${otherIssue.trim()}` : s)).join(", ");
     const data = {
       name, email, phone, contactPref: pref,
       deviceType: device, brandModel, serviceType: services[0],
@@ -105,7 +124,7 @@ export function BookingForm({ compact = false, formId = "form" }: { compact?: bo
       }
       setState({ kind: "ok", reference: json.reference, name, email, emailed: json.emailed === true });
       setShowPopup(true);
-      setStep(0); setDevice(""); setBrand(""); setOtherBrand(""); setModel(""); setServices([]); setIssue(""); setWhen("");
+      setStep(0); setDevice(""); setBrand(""); setOtherBrand(""); setModel(""); setServices([]); setIssue(""); setOtherIssue(""); setWhen("");
       setFirst(""); setLast(""); setEmail(""); setPhone(""); setPref("Phone call");
     } catch {
       setState({ kind: "error", message: `Network error. Please try again, or call us on ${SITE.phone}.` });
@@ -138,7 +157,10 @@ export function BookingForm({ compact = false, formId = "form" }: { compact?: bo
           <div className="wz-grid">
             {DEVICE_TYPES.map((d) => (
               <button type="button" key={d} className={pick(device === d)} aria-pressed={device === d}
-                onClick={() => { if (device !== d) { setDevice(d); setBrand(""); setOtherBrand(""); } setStep(1); }}>
+                onClick={() => {
+                  if (device !== d) { setDevice(d); setBrand(""); setOtherBrand(""); setServices((v) => v.filter((s) => fits(s, d))); }
+                  setStep(1);
+                }}>
                 {ic(DEVICE_ICON[d])}<span>{d}</span>
               </button>
             ))}
@@ -167,13 +189,16 @@ export function BookingForm({ compact = false, formId = "form" }: { compact?: bo
         <fieldset className="wz-pane">
           <legend>What&apos;s the problem? <small>Pick all that apply</small></legend>
           <div className="wz-grid issues">
-            {SERVICE_TYPES.map((s) => (
+            {SERVICE_TYPES.filter((s) => fits(s, device)).map((s) => (
               <button type="button" key={s} className={pick(services.includes(s))} aria-pressed={services.includes(s)}
                 onClick={() => setServices((v) => (v.includes(s) ? v.filter((x) => x !== s) : [...v, s]))}>
                 <span>{s}</span>
               </button>
             ))}
           </div>
+          {services.includes("Other") && (
+            <input value={otherIssue} onChange={(e) => setOtherIssue(e.target.value)} placeholder="What's the problem?" aria-label="Describe the other problem" autoFocus />
+          )}
           <div className="wz-extra">
             <label className="wz-when">
               <span>Notes (optional)</span>

@@ -126,7 +126,7 @@ const fcl: Brand = {
   },
   services: [
     "Screen Repair", "Battery Replacement", "Water Damage Repair", "Charging Port Fix",
-    "Software Issues", "Laptop Repair", "Device Unlocking", "Buy & Sell",
+    "Software Issues", "Laptop Repair", "Device Unlocking", "Buy & Sell", "Other",
   ],
   serviceCards: [
     { title: "Screen Repair", text: "Expert screen replacement for all phone models. Crystal clear displays restored in hours.", icon: ICON.screen },
