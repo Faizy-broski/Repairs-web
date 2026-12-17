@@ -51,6 +51,8 @@ const fits = (s: string, d: Device | "") => {
   return rule ? rule[1].includes(d) : true;
 };
 const STEPS = ["Device", "Brand", "Issue", "Details"];
+const PREF_LABEL: Record<string, string> = { "Phone call": "Call me", WhatsApp: "WhatsApp me", Email: "Email me" };
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const STEP_OF: Record<string, number> = { deviceType: 0, brandModel: 1, serviceType: 2, issue: 2, preferredAt: 2 };
 
 export function BookingForm({ compact = false, formId = "form" }: { compact?: boolean; formId?: string }) {
@@ -85,6 +87,7 @@ export function BookingForm({ compact = false, formId = "form" }: { compact?: bo
   }, []);
 
   const isOther = device === "Other";
+  const repairs = services.map((s) => (s === "Other" ? otherIssue.trim() || "Other" : s));
   const brandName = brand === "Other" ? otherBrand.trim() : brand;
   // for "Other" the typed device leads, then the brand and model if given
   const brandModel = [isOther ? otherDevice.trim() : "", brandName, model.trim()].filter(Boolean).join(" ");
@@ -231,10 +234,18 @@ export function BookingForm({ compact = false, formId = "form" }: { compact?: bo
           <div className="fr">
             <input value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" placeholder="Phone Number" required aria-label="Phone number" autoComplete="tel" />
             <select value={pref} onChange={(e) => setPref(e.target.value)} aria-label="Preferred contact method">
-              {CONTACT_PREFS.map((c) => <option key={c} value={c}>Contact me by {c.toLowerCase()}</option>)}
+              {CONTACT_PREFS.map((c) => <option key={c} value={c}>{PREF_LABEL[c] ?? c}</option>)}
             </select>
           </div>
-          <p className="wz-sum">{isOther ? brandModel : `${device} · ${brandModel}`} · {services.join(", ")}</p>
+          <dl className="wz-sum">
+            <dt>Device</dt>
+            <dd>{isOther ? cap(otherDevice.trim()) : device} · {[brandName, model.trim()].filter(Boolean).join(" ")}</dd>
+            <dt>Repair</dt>
+            <dd>
+              {repairs.slice(0, 2).join(", ")}
+              {repairs.length > 2 && <> <button type="button" className="wz-more" onClick={() => goTo(2)}>+{repairs.length - 2} more</button></>}
+            </dd>
+          </dl>
         </fieldset>
       )}
 

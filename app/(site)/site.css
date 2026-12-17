@@ -556,3 +556,7 @@ footer ul a{transition:color .25s,padding .25s}footer ul a:hover{color:var(--blu
 .form.compact .wz-nav{margin-top:6px}
 @media(max-width:400px){.wz-extra{grid-template-columns:1fr;gap:0}}
 @media(max-width:520px){.form.compact .fr.names{grid-template-columns:1fr 1fr;gap:8px}.form.compact{padding:18px 16px 14px}}
+.wz-sum{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline}
+.wz-sum dt{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.wz-sum dd{margin:0;font-size:13.5px;color:var(--ink);font-weight:500;line-height:1.45}
+.wz-more{border:0;background:rgba(var(--p1-rgb),.1);color:var(--p1);font:inherit;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;cursor:pointer}
