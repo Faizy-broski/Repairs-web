@@ -4,7 +4,7 @@
       <stop offset="0" stop-color="#1a8bff"/><stop offset="1" stop-color="#063a8c"/>
     </linearGradient>
   </defs>
-  <circle cx="100" cy="100" r="80" fill="none" stroke="url(#g)" stroke-width="12"/>
+  <path d="M165.5 145.9 A80 80 0 1 1 165.5 54.1" fill="none" stroke="url(#g)" stroke-width="12" stroke-linecap="round"/>
   <!-- F -->
   <path d="M58 50 H136 V66 H76 V88 H102 V104 H76 V150 H58 Z" fill="url(#g)"/>
   <!-- L -->
