@@ -57,6 +57,7 @@ export function BookingForm({ compact = false, formId = "form" }: { compact?: bo
   const [device, setDevice] = useState<Device | "">("");
   const [brand, setBrand] = useState("");
   const [otherBrand, setOtherBrand] = useState("");
+  const [otherDevice, setOtherDevice] = useState("");
   const [model, setModel] = useState("");
   const [services, setServices] = useState<string[]>([]);
   const [issue, setIssue] = useState("");
@@ -81,10 +82,13 @@ export function BookingForm({ compact = false, formId = "form" }: { compact?: bo
     return () => document.removeEventListener("click", onClick);
   }, []);
 
-  const brandName = brand === "Other" || device === "Other" ? otherBrand.trim() : brand;
+  const isOther = device === "Other";
+  const brandName = brand === "Other" || isOther ? otherBrand.trim() : brand;
+  // for "Other" the typed device leads, then the brand and model if given
+  const brandModel = [isOther ? otherDevice.trim() : "", brandName, model.trim()].filter(Boolean).join(" ");
   const ok = [
-    device !== "",
-    brandName.length >= 2,
+    device !== "" && (!isOther || otherDevice.trim().length >= 2),
+    isOther || brandName.length >= 2,
     services.length > 0 && (!services.includes("Other") || otherIssue.trim().length >= 2),
     first.trim().length >= 1 && /\S+@\S+\.\S+/.test(email) && phone.replace(/\D/g, "").length >= 7,
   ];
@@ -100,7 +104,6 @@ export function BookingForm({ compact = false, formId = "form" }: { compact?: bo
     if (step < 3) { goTo(step + 1); return; }
     if (!ok.every(Boolean)) return;
     const name = `${first.trim()} ${last.trim()}`.trim();
-    const brandModel = [brandName, model.trim()].filter(Boolean).join(" ");
     const note = issue.trim();
     // several repairs can be picked; the first is stored as the service, the full list leads the notes
     const list = services.map((s) => (s === "Other" ? `Other: ${otherIssue.trim()}` : s)).join(", ");
@@ -124,7 +127,7 @@ export function BookingForm({ compact = false, formId = "form" }: { compact?: bo
       }
       setState({ kind: "ok", reference: json.reference, name, email, emailed: json.emailed === true });
       setShowPopup(true);
-      setStep(0); setDevice(""); setBrand(""); setOtherBrand(""); setModel(""); setServices([]); setIssue(""); setOtherIssue(""); setWhen("");
+      setStep(0); setDevice(""); setBrand(""); setOtherBrand(""); setOtherDevice(""); setModel(""); setServices([]); setIssue(""); setOtherIssue(""); setWhen("");
       setFirst(""); setLast(""); setEmail(""); setPhone(""); setPref("Phone call");
     } catch {
       setState({ kind: "error", message: `Network error. Please try again, or call us on ${SITE.phone}.` });
@@ -159,24 +162,27 @@ export function BookingForm({ compact = false, formId = "form" }: { compact?: bo
               <button type="button" key={d} className={pick(device === d)} aria-pressed={device === d}
                 onClick={() => {
                   if (device !== d) { setDevice(d); setBrand(""); setOtherBrand(""); setServices((v) => v.filter((s) => fits(s, d))); }
-                  setStep(1);
+                  if (d !== "Other") setStep(1); // "Other" waits for the device name below
                 }}>
                 {ic(DEVICE_ICON[d])}<span>{d}</span>
               </button>
             ))}
           </div>
+          {isOther && (
+            <input value={otherDevice} onChange={(e) => setOtherDevice(e.target.value)} placeholder="Enter your device (e.g. Smartwatch, Drone)" aria-label="Device" autoFocus />
+          )}
         </fieldset>
       )}
 
-      {step === 1 && device === "Other" && (
+      {step === 1 && isOther && (
         <fieldset className="wz-pane">
-          <legend>What device is it?</legend>
-          <input value={otherBrand} onChange={(e) => setOtherBrand(e.target.value)} placeholder="e.g. Smartwatch, Drone, Speaker" aria-label="Device" autoFocus />
-          <input value={model} onChange={(e) => setModel(e.target.value)} placeholder="Brand and model, if you know it" aria-label="Brand and model (optional)" />
+          <legend>Which brand is your {otherDevice.trim().toLowerCase() || "device"}?</legend>
+          <input value={otherBrand} onChange={(e) => setOtherBrand(e.target.value)} placeholder="Brand, if you know it" aria-label="Brand (optional)" autoFocus />
+          <input value={model} onChange={(e) => setModel(e.target.value)} placeholder="Model, if you know it" aria-label="Model (optional)" />
         </fieldset>
       )}
 
-      {step === 1 && device && device !== "Other" && (
+      {step === 1 && device && !isOther && (
         <fieldset className="wz-pane">
           <legend>Which brand is your {device.split(" ")[0].toLowerCase()}?</legend>
           <div className="wz-grid brands">
@@ -234,7 +240,7 @@ export function BookingForm({ compact = false, formId = "form" }: { compact?: bo
               {CONTACT_PREFS.map((c) => <option key={c} value={c}>Contact me by {c.toLowerCase()}</option>)}
             </select>
           </div>
-          <p className="wz-sum">{device} · {[brandName, model.trim()].filter(Boolean).join(" ")} · {services.join(", ")}</p>
+          <p className="wz-sum">{isOther ? brandModel : `${device} · ${brandModel}`} · {services.join(", ")}</p>
         </fieldset>
       )}
 
@@ -243,9 +249,9 @@ export function BookingForm({ compact = false, formId = "form" }: { compact?: bo
         <input ref={hp} name="hp_x7" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
 
-      {step > 0 && (
+      {(step > 0 || isOther) && (
         <div className="wz-nav">
-          <button type="button" className="wz-back" onClick={() => goTo(step - 1)}>Previous</button>
+          {step > 0 && <button type="button" className="wz-back" onClick={() => goTo(step - 1)}>Previous</button>}
           <button className="send" type="submit" disabled={!ok[step] || state.kind === "sending"}>
             {step < 3 ? "Next" : state.kind === "sending" ? "Sending…" : "Book My Repair"}
           </button>
