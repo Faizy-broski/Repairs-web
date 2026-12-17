@@ -99,8 +99,8 @@ const fcl: Brand = {
     "https://maps.google.com/maps?q=FCL%20Tech%20Repair%20Center%2C%2060%20Goring%20Rd%2C%20Worthing%20BN12%204AD&ll=50.8134287,-0.4034987&z=17&output=embed",
   mapLink:
     "https://www.google.com/maps/place/FCL+Tech+Repair+Center+%7C+Phone+Shop+Worthing/@50.8134287,-0.4034987,17z/data=!3m1!4b1!4m6!3m5!1s0x4875a3bd5438dac3:0xb350935317fc3bd5!8m2!3d50.8134287!4d-0.4034987!16s%2Fg%2F11r_wf756x?hl=en-GB",
-  hours: ["Mon – Fri: 9:00 AM – 7:00 PM", "Saturday: 10:00 AM – 6:00 PM", "Sunday: 12:00 PM – 5:00 PM"],
-  openingHoursLd: ["Mo-Fr 09:00-19:00", "Sa 10:00-18:00", "Su 12:00-17:00"],
+  hours: ["Mon – Thu: 9:00 AM – 2:50 PM, 3:30 – 6:00 PM", "Friday: 9:00 AM – 12:15 PM, 1:30 – 6:00 PM", "Saturday: 10:00 AM – 6:00 PM", "Sunday: Closed"],
+  openingHoursLd: ["Mo-Th 09:00-14:50", "Mo-Th 15:30-18:00", "Fr 09:00-12:15", "Fr 13:30-18:00", "Sa 10:00-18:00"],
   social: [
     { name: "Facebook", href: "https://www.facebook.com/FAJ.Commnication.Limited/" },
     { name: "Instagram", href: "https://www.instagram.com/fajcommuncationltd/" },
@@ -182,7 +182,8 @@ const infinity: Brand = {
   geo: { lat: 52.5104028, lng: -2.0819652 },
   mapEmbed: "https://maps.google.com/maps?q=Infinity%20Phones%20%26%20Vapes%2C%2028%20High%20St%2C%20Dudley%20DY1%201PJ&ll=52.5104028,-2.0819652&z=17&output=embed",
   mapLink: "https://maps.app.goo.gl/DxAJBFCahVQt6PU2A",
-  hours: null, // Google only lists Thursday 9 AM – 6 PM; add the full week when the shop confirms it
+  hours: ["Mon – Sat: 9:00 AM – 6:00 PM", "Sunday: Closed"],
+  openingHoursLd: ["Mo-Sa 09:00-18:00"],
   social: [
     { name: "Facebook", href: "#top" }, // TODO: Facebook page URL
     { name: "Instagram", href: "#top" }, // TODO: Instagram page URL
