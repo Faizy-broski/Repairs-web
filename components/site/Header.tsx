@@ -46,7 +46,7 @@ export function Header() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={SITE.logo} alt={SITE.short} />
           </a>
-          <a className="btn mag" href="#contact">Book Now <ArrowUpRight /></a>
+          <a className="btn" href="#book">Book Now <ArrowUpRight /></a>
           <button className="burger" id="burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
           </button>

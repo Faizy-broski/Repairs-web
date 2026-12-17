@@ -1,7 +1,6 @@
 import { W } from "@/components/anim/Split";
 import { SITE } from "@/lib/site";
 import { MailSvg, PhoneSvg, PinSvg } from "./Icon";
-import { BookingForm } from "./BookingForm";
 
 export function Contact() {
   return (
@@ -9,11 +8,15 @@ export function Contact() {
       <div className="ellipse" id="ellipse" />
       <div className="wrap">
         <div className="sec-h rv">
-          <span className="tag">Book a Repair</span>
+          <span className="tag">Contact Us</span>
           <h2 className="split"><W>Get in Touch With Us</W></h2>
-          <p>Ready to get your device fixed? Book your repair online, contact our expert team for immediate assistance or visit our convenient location.</p>
+          <p>Ready to get your device fixed? Call or message our team for immediate help, or visit us in store.</p>
         </div>
         <div className="cgrid">
+          <div className="map" id="map">
+            <iframe loading="lazy" title={`${SITE.name} on Google Maps`} referrerPolicy="no-referrer-when-downgrade" src={SITE.mapEmbed} />
+            <div className="mlab"><b>{SITE.name}</b>{SITE.street}, {SITE.town} {SITE.postcode}<br /><a href={SITE.mapLink} target="_blank" rel="noopener noreferrer">Open in Google Maps →</a></div>
+          </div>
           <div id="cinfo">
             <h3>Contact Information</h3>
             <div className="ci"><span className="ib"><PhoneSvg /></span><div><small>Phone</small><a href={SITE.phoneHref}><b>{SITE.phone}</b></a></div></div>
@@ -41,13 +44,6 @@ export function Contact() {
                 </>
               )}
             </div>
-          </div>
-          <div>
-            <div className="map" id="map">
-              <iframe loading="lazy" title={`${SITE.name} on Google Maps`} referrerPolicy="no-referrer-when-downgrade" src={SITE.mapEmbed} />
-              <div className="mlab"><b>{SITE.name}</b>{SITE.street}, {SITE.town} {SITE.postcode}<br /><a href={SITE.mapLink} target="_blank" rel="noopener noreferrer">Open in Google Maps →</a></div>
-            </div>
-            <BookingForm />
           </div>
         </div>
       </div>

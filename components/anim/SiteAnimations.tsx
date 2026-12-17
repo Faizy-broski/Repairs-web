@@ -77,41 +77,19 @@ export function SiteAnimations() {
       .from("#htitle .w>span", { yPercent: 120, rotate: 6, duration: 1.1, stagger: 0.06, ease: "power4.out" }, "-=1.2")
       .from(".hero .lead", { y: 30, opacity: 0, filter: "blur(8px)", duration: 0.9, ease: "power3.out" }, "-=.7")
       .from(".hero .ha:not(.lead)", { y: 30, opacity: 0, duration: 0.8, stagger: 0.12, ease: "power3.out" }, "-=.6")
-      .from("#phone", { x: 160, rotate: 20, opacity: 0, duration: 1.4, ease: "power3.out" }, "-=1.4")
-      .from(".pill", { scale: 0, opacity: 0, duration: 0.6, stagger: 0.12, ease: "back.out(2)" }, "-=.6")
+      .from("#book", { y: 40, opacity: 0, duration: 1.1, ease: "power3.out", clearProps: "transform,opacity" }, "-=1.2")
       .from("#hcards .card", { y: 120, opacity: 0, duration: 1, stagger: 0.12, ease: "power3.out" }, "-=.8")
       .from("#hcards .card h3 .w>span", { yPercent: 120, duration: 0.8, stagger: 0.04, ease: "power4.out" }, "-=.7")
       .from("#hcards .card p,#hcards .card .tag", { y: 16, opacity: 0, duration: 0.6, stagger: 0.05 }, "-=.6")
       .add(counters, "-=1.5");
 
-    gsap.to("#phone", { y: -18, rotate: -2, duration: 3, ease: "sine.inOut", yoyo: true, repeat: -1 });
-    $$(".pill").forEach((p, i) => gsap.to(p, { y: i % 2 ? 10 : -10, duration: 2.4 + i * 0.4, ease: "sine.inOut", yoyo: true, repeat: -1 }));
-
     /* hero parallax */
     const H = { trigger: ".hero", start: "top top", end: "bottom top", scrub: true };
     gsap.to("#hbg", { yPercent: 30, scale: 1.08, ease: "none", scrollTrigger: H });
-    gsap.to("#hgrid", { y: -160, opacity: 0.15, ease: "none", scrollTrigger: H });
-    gsap.to("#pwrap", { y: -90, rotate: -6, ease: "none", scrollTrigger: H });
 
     if (fine) {
-      const pw = $("#pwrap")!;
-      const rx = gsap.quickTo(pw, "rotationY", { duration: 0.8, ease: "power3" });
-      const ry = gsap.quickTo(pw, "rotationX", { duration: 0.8, ease: "power3" });
       const bx = gsap.quickTo("#hbg", "x", { duration: 1.2, ease: "power3" });
-      on($(".hero")!, "pointermove", (e) => {
-        const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
-        rx(nx * 16); ry(-ny * 12); bx(-nx * 30);
-      });
-      $$(".mag").forEach((b) => {
-        const qx = gsap.quickTo(b, "x", { duration: 0.5, ease: "power3" });
-        const qy = gsap.quickTo(b, "y", { duration: 0.5, ease: "power3" });
-        on(b, "pointermove", (e) => {
-          const r = b.getBoundingClientRect();
-          qx((e.clientX - r.left - r.width / 2) * 0.3);
-          qy((e.clientY - r.top - r.height / 2) * 0.4);
-        });
-        on(b, "pointerleave", () => { qx(0); qy(0); });
-      });
+      on($(".hero")!, "pointermove", (e) => bx(-(e.clientX / innerWidth - 0.5) * 30));
       /* services 3D tilt */
       $$(".sv").forEach((c) => {
         const tx = gsap.quickTo(c, "rotationY", { duration: 0.6, ease: "power3" });
@@ -129,7 +107,7 @@ export function SiteAnimations() {
     /* slide-up for every card on the site */
     const up = { y: 90, opacity: 0 };
     const done = { y: 0, opacity: 1, duration: 1.05, ease: "power3.out", stagger: 0.12, overwrite: "auto" as const };
-    const cardSel = ".abox,.feat,#astats>div,.sv,.step,.wk,.ben,.tech,.fq,.ci,.urg,#map,#form,.fg>div";
+    const cardSel = ".abox,.feat,#astats>div,.sv,.step,.wk,.ben,.tech,.ci,.urg,#map,.fg>div";
     gsap.set(cardSel, up);
     ScrollTrigger.batch(cardSel, { start: "top 90%", once: true, onEnter: (b) => gsap.to(b, done) });
     gsap.fromTo(".rc", up, { ...done, stagger: 0.08, scrollTrigger: { trigger: "#track", start: "top 88%", once: true } });
@@ -167,18 +145,11 @@ export function SiteAnimations() {
     gsap.fromTo("#tech", { clipPath: "inset(100% 0 0 0 round 18px)" }, { clipPath: "inset(0% 0 0 0 round 18px)", duration: 1.4, delay: 0.3, ease: "power4.inOut", scrollTrigger: { trigger: "#hw2", start: "top 80%" } });
     gsap.from(".ben li", { x: 30, opacity: 0, duration: 0.7, stagger: 0.12, delay: 0.4, scrollTrigger: { trigger: "#hw2", start: "top 80%" } });
 
-    /* reviews + video */
+    /* reviews */
     gsap.from(".rnav>*", { scale: 0, duration: 0.6, stagger: 0.1, ease: "back.out(2)", scrollTrigger: { trigger: ".rnav", start: "top 95%" } });
-    gsap.fromTo("#vbox", { scale: 0.8, borderRadius: 80 }, { scale: 1, borderRadius: 28, ease: "none", scrollTrigger: { trigger: "#vbox", start: "top 95%", end: "center 60%", scrub: 1 } });
-    gsap.to("#vimg", { yPercent: 12, ease: "none", scrollTrigger: { trigger: "#vbox", start: "top bottom", end: "bottom top", scrub: true } });
-
-    /* faq */
-    gsap.from(".iso g.l", { y: 120, opacity: 0, duration: 1.2, stagger: 0.15, ease: "power3.out", scrollTrigger: { trigger: ".faq", start: "top 70%" } });
-    gsap.to(".iso", { y: -80, ease: "none", scrollTrigger: { trigger: ".faq", scrub: true } });
 
     /* contact */
     gsap.fromTo("#ellipse", { scaleX: 0.78 }, { scaleX: 1, ease: "none", scrollTrigger: { trigger: ".contact", start: "top bottom", end: "top 20%", scrub: 1 } });
-    gsap.from(".form>*", { y: 20, opacity: 0, duration: 0.5, stagger: 0.06, delay: 0.4, scrollTrigger: { trigger: "#form", start: "top 85%" } });
 
     /* footer */
     gsap.from("footer li", { x: -20, opacity: 0, duration: 0.5, stagger: 0.03, delay: 0.3, scrollTrigger: { trigger: "footer", start: "top 85%" } });
@@ -191,8 +162,8 @@ export function SiteAnimations() {
     $$("main > section, footer").forEach((el) => io.observe(el));
     cleanups.push(() => io.disconnect());
 
-    /* pause GSAP idle loops (floating phone, pills, process image) while their section is off-screen */
-    const idle = gsap.getTweensOf(["#phone", ".pill", "#pimg img"]).filter((t) => t.repeat() === -1);
+    /* pause the process image's idle float while its section is off-screen */
+    const idle = gsap.getTweensOf(["#pimg img"]).filter((t) => t.repeat() === -1);
     const idleIo = new IntersectionObserver((entries) => {
       entries.forEach((en) =>
         idle
@@ -200,7 +171,7 @@ export function SiteAnimations() {
           .forEach((t) => (en.isIntersecting ? t.resume() : t.pause())),
       );
     });
-    [$("#top"), $("#pimg")?.closest("section")].forEach((el) => el && idleIo.observe(el));
+    [$("#pimg")?.closest("section")].forEach((el) => el && idleIo.observe(el));
     cleanups.push(() => idleIo.disconnect());
 
     const refresh = () => ScrollTrigger.refresh();

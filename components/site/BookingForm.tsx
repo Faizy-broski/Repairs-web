@@ -9,7 +9,7 @@ type State =
   | { kind: "ok"; reference: string; name: string; email: string; emailed: boolean }
   | { kind: "error"; message: string; fields?: Record<string, string[]> };
 
-export function BookingForm() {
+export function BookingForm({ compact = false }: { compact?: boolean }) {
   const [state, setState] = useState<State>({ kind: "idle" });
   const [service, setService] = useState("");
   const [showPopup, setShowPopup] = useState(false);
@@ -55,8 +55,15 @@ export function BookingForm() {
   const today = new Date().toISOString().slice(0, 16);
 
   return (
-    <form className="form" id="form" ref={formRef} onSubmit={onSubmit} noValidate={false}>
-      <h3>Book a Repair</h3>
+    <form className={`form${compact ? " compact" : ""}`} id="form" ref={formRef} onSubmit={onSubmit} noValidate={false}>
+      {compact ? (
+        <div className="fhead">
+          <h3>Get a Free Repair Quote</h3>
+          <p>Tell us what&apos;s wrong and we&apos;ll get back to you quickly with a price.</p>
+        </div>
+      ) : (
+        <h3>Book a Repair</h3>
+      )}
       <div className="fr">
         <input name="name" placeholder="Your Name" required aria-label="Your name" autoComplete="name" />
         <input name="email" type="email" placeholder="Email Address" required aria-label="Email address" autoComplete="email" />

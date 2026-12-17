@@ -1,7 +1,6 @@
 import { SiteAnimations } from "@/components/anim/SiteAnimations";
 import { About } from "@/components/site/About";
 import { Contact } from "@/components/site/Contact";
-import { Faq } from "@/components/site/Faq";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
@@ -10,8 +9,8 @@ import { Preloader } from "@/components/site/Preloader";
 import { Process } from "@/components/site/Process";
 import { Reviews } from "@/components/site/Reviews";
 import { Services } from "@/components/site/Services";
+import { StickyContact } from "@/components/site/StickyContact";
 import { VideoModal } from "@/components/site/VideoModal";
-import { VideoSection } from "@/components/site/VideoSection";
 import { SITE } from "@/lib/site";
 
 const jsonLd = {
@@ -48,12 +47,11 @@ export default function Home() {
         <Process />
         <HowItWorks />
         <Reviews />
-        <VideoSection />
-        <Faq />
         <Contact />
       </main>
       <Footer />
       <VideoModal />
+      <StickyContact />
       <SiteAnimations />
     </>
   );

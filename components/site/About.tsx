@@ -14,7 +14,7 @@ export function About() {
           </div>
           <div className="abox rv">
             <p>We help people bring their devices back to peak performance. Our expert repair solutions turn damaged, slow, or failing devices back into life.</p>
-            <a className="btn mag" href="#services">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M12 5v14M6 13l6 6 6-6" /></svg></a>
+            <a className="btn" href="#services">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M12 5v14M6 13l6 6 6-6" /></svg></a>
           </div>
         </div>
         <div className="ab2">

@@ -38,7 +38,7 @@ export function HowItWorks() {
           </div>
           <div className="cta rv">
             <h4>Need Your Device Fixed?</h4>
-            <a className="btn mag" href="#contact">Get Started <ArrowUpRight /></a>
+            <a className="btn" href="#book">Get Started <ArrowUpRight /></a>
           </div>
         </div>
         <div className="hw2" id="hw2">

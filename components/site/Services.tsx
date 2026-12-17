@@ -33,7 +33,7 @@ export function Services() {
               <div className="ic"><Icon d={i} /></div>
               <h3>{h}</h3>
               <p>{p}</p>
-              <a href="#contact" data-service={BRAND.services.includes(h) ? h : undefined}>Learn More <ArrowRight /></a>
+              <a href="#book" data-service={BRAND.services.includes(h) ? h : undefined}>Learn More <ArrowRight /></a>
             </div>
           ))}
         </div>
@@ -41,7 +41,7 @@ export function Services() {
           <h3>Everything we can help with</h3>
           <ul>
             {BRAND.services.filter((x) => x !== "Other").map((x) => (
-              <li key={x}><a href="#contact" data-service={x}>{x}</a></li>
+              <li key={x}><a href="#book" data-service={x}>{x}</a></li>
             ))}
           </ul>
         </div>
