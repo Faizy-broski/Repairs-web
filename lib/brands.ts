@@ -102,6 +102,7 @@ const fcl: Brand = {
   hours: ["Mon – Fri: 9:00 AM – 7:00 PM", "Saturday: 10:00 AM – 6:00 PM", "Sunday: 12:00 PM – 5:00 PM"],
   openingHoursLd: ["Mo-Fr 09:00-19:00", "Sa 10:00-18:00", "Su 12:00-17:00"],
   social: [
+    { name: "Facebook", href: "https://www.facebook.com/FAJ.Commnication.Limited/" },
     { name: "Instagram", href: "https://www.instagram.com/fajcommuncationltd/" },
     { name: "TikTok", href: "https://www.tiktok.com/@fajcommunications" },
   ],
