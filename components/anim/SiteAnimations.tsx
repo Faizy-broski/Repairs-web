@@ -78,7 +78,8 @@ export function SiteAnimations() {
       .from("#htitle .w>span", { yPercent: 120, rotate: 6, duration: 1.1, stagger: 0.06, ease: "power4.out" }, "-=1.2")
       .from(".hero .lead", { y: 30, opacity: 0, filter: "blur(8px)", duration: 0.9, ease: "power3.out" }, "-=.7")
       .from(".hero .ha:not(.lead)", { y: 30, opacity: 0, duration: 0.8, stagger: 0.12, ease: "power3.out" }, "-=.6")
-      .from("#book", { y: 40, opacity: 0, duration: 1.1, ease: "power3.out", clearProps: "transform,opacity" }, "-=1.2")
+      .from("#phone", { x: 160, rotate: 20, opacity: 0, duration: 1.4, ease: "power3.out" }, "-=1.4")
+      .from(".pill", { scale: 0, opacity: 0, duration: 0.6, stagger: 0.12, ease: "back.out(2)" }, "-=.6")
       .from("#hcards .card", { y: 120, opacity: 0, duration: 1, stagger: 0.12, ease: "power3.out" }, "-=.8")
       .from("#hcards .card h3 .w>span", { yPercent: 120, duration: 0.8, stagger: 0.04, ease: "power4.out" }, "-=.7")
       .from("#hcards .card p,#hcards .card .tag", { y: 16, opacity: 0, duration: 0.6, stagger: 0.05 }, "-=.6")
@@ -87,10 +88,22 @@ export function SiteAnimations() {
     /* hero parallax */
     const H = { trigger: ".hero", start: "top top", end: "bottom top", scrub: true };
     gsap.to("#hbg", { yPercent: 30, scale: 1.08, ease: "none", scrollTrigger: H });
+    gsap.to("#pwrap", { y: -90, rotate: -6, ease: "none", scrollTrigger: H });
+
+    /* phone + pills idle float */
+    gsap.to("#phone", { y: -18, rotate: -2, duration: 3, ease: "sine.inOut", yoyo: true, repeat: -1 });
+    $$(".pill").forEach((p, i) => gsap.to(p, { y: i % 2 ? 10 : -10, duration: 2.4 + i * 0.4, ease: "sine.inOut", yoyo: true, repeat: -1 }));
 
     if (fine) {
       const bx = gsap.quickTo("#hbg", "x", { duration: 1.2, ease: "power3" });
-      on($(".hero")!, "pointermove", (e) => bx(-(e.clientX / innerWidth - 0.5) * 30));
+      const pw = $("#pwrap");
+      const rx = pw && gsap.quickTo(pw, "rotationY", { duration: 0.8, ease: "power3" });
+      const ry = pw && gsap.quickTo(pw, "rotationX", { duration: 0.8, ease: "power3" });
+      on($(".hero")!, "pointermove", (e) => {
+        const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
+        bx(-nx * 30);
+        if (rx && ry) { rx(nx * 16); ry(-ny * 12); }
+      });
       /* services 3D tilt */
       $$(".sv").forEach((c) => {
         const tx = gsap.quickTo(c, "rotationY", { duration: 0.6, ease: "power3" });
