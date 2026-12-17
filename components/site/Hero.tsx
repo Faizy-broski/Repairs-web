@@ -27,7 +27,7 @@ export function Hero() {
                 {BRAND.stats.hero.map(([n, suffix, label], i) => (
                   <Fragment key={label}>
                     {i > 0 && <i />}
-                    <div><b><span data-count={n}>0</span>{suffix}</b><small>{label}</small></div>
+                    <div><b><span data-count={n}>{n}</span>{suffix}</b><small>{label}</small></div>
                   </Fragment>
                 ))}
               </div>

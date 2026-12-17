@@ -35,7 +35,7 @@ export function About() {
         {BRAND.stats.about.length > 0 && (
           <div className="astats" id="astats">
             {BRAND.stats.about.map(([n, suffix, label]) => (
-              <div key={label}><b><span data-count={n}>0</span>{suffix.startsWith(" ") || suffix === "%" || suffix === "+" ? <em>{suffix}</em> : <>{suffix.replace("+", "")}{suffix.includes("+") && <em>+</em>}</>}</b><small>{label}</small></div>
+              <div key={label}><b><span data-count={n}>{n}</span>{suffix.startsWith(" ") || suffix === "%" || suffix === "+" ? <em>{suffix}</em> : <>{suffix.replace("+", "")}{suffix.includes("+") && <em>+</em>}</>}</b><small>{label}</small></div>
             ))}
           </div>
         )}

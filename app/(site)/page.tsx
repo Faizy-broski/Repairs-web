@@ -10,7 +10,6 @@ import { Process } from "@/components/site/Process";
 import { Reviews } from "@/components/site/Reviews";
 import { Services } from "@/components/site/Services";
 import { StickyContact } from "@/components/site/StickyContact";
-import { VideoModal } from "@/components/site/VideoModal";
 import { SITE } from "@/lib/site";
 
 const jsonLd = {
@@ -50,7 +49,6 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
-      <VideoModal />
       <StickyContact />
       <SiteAnimations />
     </>

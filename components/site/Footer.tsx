@@ -45,7 +45,7 @@ export function Footer() {
               <li><a href="#reviews">Testimonials</a></li>
               <li><a href="#contact">Contact</a></li>
               <li><a href="/track">Track a Repair</a></li>
-              <li><a href="#top">Privacy Policy</a></li>
+              <li><a href="/privacy">Privacy Policy</a></li>
             </ul>
           </div>
           <div>
@@ -60,7 +60,7 @@ export function Footer() {
         </div>
         <div className="fb">
           <span>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</span>
-          <div><a href="#top">Privacy Policy</a><a href="#top">Terms of Service</a></div>
+          <div><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></div>
         </div>
       </div>
     </footer>

@@ -4,7 +4,7 @@ import { Icon } from "./Icon";
 
 function Step({ s, n }: { s: [string, string, string]; n: number }) {
   return (
-    <div className="step" style={{ order: n }}>
+    <div className="step" style={{ gridArea: `s${n}` }}>
       <div className="num"><Icon d={s[2]} /><span className="n">{n}</span></div>
       <h3>{s[0]}</h3>
       <p>{s[1]}</p>
@@ -21,12 +21,12 @@ export function Process() {
           <p>Four simple steps from drop-off to a device that works like new.</p>
         </div>
         <div className="pgrid">
-          <div className="pcol" id="pl"><Step s={STEPS[0]} n={1} /><Step s={STEPS[2]} n={3} /></div>
+          {/* steps stay in 1-2-3-4 order in the page; the grid places 1 & 2 across the top, 3 & 4 across the bottom */}
+          {STEPS.map((s, i) => <Step key={i} s={s} n={i + 1} />)}
           <div className="pimg" id="pimg">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/img/exploded.jpg" alt="Smartphone taken apart into its layers" />
           </div>
-          <div className="pcol" id="pr"><Step s={STEPS[1]} n={2} /><Step s={STEPS[3]} n={4} /></div>
         </div>
       </div>
     </section>

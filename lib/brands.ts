@@ -179,9 +179,10 @@ const infinity: Brand = {
   town: "Dudley",
   postcode: "DY1 1PJ",
   address: "28 High Street, Dudley DY1 1PJ, United Kingdom",
-  mapEmbed: "https://maps.google.com/maps?q=Infinity%20Phones%2C%2028%20High%20Street%2C%20Dudley%20DY1%201PJ&z=17&output=embed",
-  mapLink: "https://www.google.com/maps/search/?api=1&query=Infinity+Phones+28+High+Street+Dudley+DY1+1PJ",
-  hours: null, // TODO: add opening hours, e.g. ["Mon – Sat: 9:00 AM – 6:00 PM", "Sunday: 10:00 AM – 4:00 PM"]
+  geo: { lat: 52.5104028, lng: -2.0819652 },
+  mapEmbed: "https://maps.google.com/maps?q=Infinity%20Phones%20%26%20Vapes%2C%2028%20High%20St%2C%20Dudley%20DY1%201PJ&ll=52.5104028,-2.0819652&z=17&output=embed",
+  mapLink: "https://maps.app.goo.gl/DxAJBFCahVQt6PU2A",
+  hours: null, // Google only lists Thursday 9 AM – 6 PM; add the full week when the shop confirms it
   social: [
     { name: "Facebook", href: "#top" }, // TODO: Facebook page URL
     { name: "Instagram", href: "#top" }, // TODO: Instagram page URL
@@ -233,7 +234,7 @@ const infinity: Brand = {
   google: {
     rating: 4.5,
     count: 30,
-    url: "https://www.google.com/maps/search/?api=1&query=Infinity+Phones+%26+Vapes+28+High+St+Dudley",
+    url: "https://maps.app.goo.gl/DxAJBFCahVQt6PU2A",
   },
   reviews: [
     { name: "Sarmed", stars: 5, text: "Honestly, one of the best shops I've been to! The customer service was 10/10 from start to finish. They have everything you could need — watches, phones, vapes and loads more. The staff were really friendly, helpful and made the whole experience easy. 10/10 experience, 5-star customer service. I'll definitely be coming back again!" },
