@@ -465,3 +465,13 @@ footer ul a{transition:color .25s,padding .25s}footer ul a:hover{color:var(--blu
 .gsum a{color:var(--p1);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .top .tmob{display:flex;align-items:center;gap:7px}
 @media(max-width:980px){.top .tmob{display:none}}
+/* reviews: endless auto-scrolling rail (cards rendered twice, wraps seamlessly) */
+.track.loop{display:block;overflow:hidden;scroll-snap-type:none;touch-action:pan-y;cursor:grab}
+.track.loop .rail{display:flex;gap:26px;width:max-content;will-change:transform}
+.track.loop .rc{scroll-snap-align:none}
+/* contact: map left, quote form right, contact details in a row underneath */
+.cgrid{grid-template-columns:1fr 1fr;align-items:stretch}
+.cgrid .cform{min-width:0;scroll-margin-top:110px}
+.cgrid #cinfo{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:6px 30px;align-items:start}
+.cgrid #cinfo h3,.cgrid #cinfo .urg{grid-column:1/-1}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr}}

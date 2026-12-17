@@ -1,5 +1,6 @@
 import { W } from "@/components/anim/Split";
 import { SITE } from "@/lib/site";
+import { BookingForm } from "./BookingForm";
 import { MailSvg, PhoneSvg, PinSvg } from "./Icon";
 
 export function Contact() {
@@ -10,12 +11,15 @@ export function Contact() {
         <div className="sec-h rv">
           <span className="tag">Contact Us</span>
           <h2 className="split"><W>Get in Touch With Us</W></h2>
-          <p>Ready to get your device fixed? Call or message our team for immediate help, or visit us in store.</p>
+          <p>Ready to get your device fixed? Get a free quote below, call or message our team for immediate help, or visit us in store.</p>
         </div>
         <div className="cgrid">
           <div className="map" id="map">
             <iframe loading="lazy" title={`${SITE.name} on Google Maps`} referrerPolicy="no-referrer-when-downgrade" src={SITE.mapEmbed} />
             <div className="mlab"><b>{SITE.name}</b>{SITE.street}, {SITE.town} {SITE.postcode}<br /><a href={SITE.mapLink} target="_blank" rel="noopener noreferrer">Open in Google Maps →</a></div>
+          </div>
+          <div className="cform" id="book">
+            <BookingForm compact />
           </div>
           <div id="cinfo">
             <h3>Contact Information</h3>

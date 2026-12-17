@@ -1,7 +1,6 @@
 import { Fragment, type CSSProperties } from "react";
 import { W } from "@/components/anim/Split";
 import { BRAND } from "@/lib/brands";
-import { BookingForm } from "./BookingForm";
 import { ArrowUpRight, PhoneSvg } from "./Icon";
 import { WhatsAppSvg } from "./StickyContact";
 
@@ -34,8 +33,12 @@ export function Hero() {
               </div>
             )}
           </div>
-          <div className="hform" id="book">
-            <BookingForm compact />
+          <div className="pwrap" id="pwrap">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="phone" id="phone" src="/img/phone.png" alt="Smartphone with a cracked screen" />
+            <span className="pill" style={{ left: "4%", top: "10%" }}>Mobile Repair</span>
+            <span className="pill" style={{ left: "14%", top: "18%" }}>Laptop Repair</span>
+            <span className="pill" style={{ left: "5%", top: "26%" }}>Buy &amp; Sell</span>
           </div>
         </div>
         <div className="cards" id="hcards">
