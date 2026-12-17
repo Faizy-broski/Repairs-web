@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: `%s | ${BRAND.name}`,
   },
   description: BRAND.description,
-  icons: { icon: BRAND.logo },
+  icons: { icon: BRAND.icon ?? BRAND.logo },
   openGraph: {
     title: BRAND.name,
     description: BRAND.description,

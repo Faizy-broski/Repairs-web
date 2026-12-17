@@ -45,6 +45,7 @@ export type Brand = {
   social: { name: "Facebook" | "Instagram" | "YouTube" | "LinkedIn" | "TikTok"; href: string }[];
   logo: string;
   logoWhite?: string; // for dark backgrounds (email header)
+  icon?: string; // square favicon
   shopImage: string;
   shopAlt: string;
   siteUrl: string;
@@ -100,6 +101,7 @@ const fcl: Brand = {
     { name: "LinkedIn", href: "#top" },
   ],
   logo: "/brands/fcl/logo.png",
+  icon: "/brands/fcl/icon.png",
   shopImage: "/brands/fcl/shop.jpg",
   shopAlt: "FCL shopfront at 60 Goring Road, Worthing",
   siteUrl: "https://fcltechrepair.com",
