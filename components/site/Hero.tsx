@@ -37,7 +37,7 @@ export function Hero() {
           <div className="hright">
             <div className="pwrap" id="pwrap" aria-hidden="true">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="phone" id="phone" src="/img/phone.png" alt="" />
+              <img className="phone" id="phone" src="/img/phone.webp" alt="" width={540} height={659} decoding="async" />
             </div>
             <div className="hform" id="book">
               <BookingForm compact />

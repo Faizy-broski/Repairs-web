@@ -27,13 +27,13 @@ export function Services() {
           <p>We offer comprehensive repair services designed to meet your needs with quality, efficiency and satisfaction.</p>
         </div>
         <div className="sgrid" id="sgrid">
-          {BRAND.serviceCards.map(({ title: h, text: p, icon: i }, k) => (
+          {BRAND.serviceCards.map(({ title: h, text: p, icon: i, service }, k) => (
             <div className="sv" key={h}>
               <span className="no">0{k + 1}</span>
               <div className="ic"><Icon d={i} /></div>
               <h3>{h}</h3>
               <p>{p}</p>
-              <a href="#book" data-service={BRAND.services.includes(h) ? h : undefined}>Learn More <ArrowRight /></a>
+              <a href="#book" data-service={service ?? (BRAND.services.includes(h) ? h : undefined)} aria-label={`Get a quote for ${h}`}>Learn More <ArrowRight /></a>
             </div>
           ))}
         </div>
@@ -41,7 +41,7 @@ export function Services() {
           <h3>Everything we can help with</h3>
           <ul>
             {BRAND.services.filter((x) => x !== "Other").map((x) => (
-              <li key={x}><a href="#book" data-service={x}>{x}</a></li>
+              <li key={x}><a href="#book" data-service={x} aria-label={`Get a quote for ${x}`}>{x}</a></li>
             ))}
           </ul>
         </div>

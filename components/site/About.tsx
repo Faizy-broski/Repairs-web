@@ -20,7 +20,7 @@ export function About() {
         <div className="ab2">
           <div className="shop" id="shop">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={BRAND.shopImage} alt={BRAND.shopAlt} />
+            <img src={BRAND.shopImage} alt={BRAND.shopAlt} loading="lazy" decoding="async" />
             <span className="badge"><i />Visit us in {BRAND.town} · {BRAND.street}</span>
           </div>
           <div id="feats">

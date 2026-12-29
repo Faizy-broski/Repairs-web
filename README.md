@@ -118,7 +118,4 @@ Staff can also add walk-in and phone bookings from **Admin → Bookings → + Ne
 Statuses: New → Confirmed → In progress → Awaiting parts → Ready for collection → Completed (or Cancelled).
 
 ## Still to do
-- **Infinity:** opening hours, Facebook/Instagram URLs, a real shop photo (`public/brands/infinity/shop.jpg` is a placeholder), real stats, and a WhatsApp number if they use one (all marked `TODO` in `lib/brands.ts`).
-- Replace the placeholder reviews in `lib/content.ts` with real ones.
-- Upload `public/video/how-it-works.mp4` and `public/video/explainer.mp4`. Until then the site shows a "video not added yet" modal.
-- Point the social links in `lib/brands.ts` (`social`) at the real profiles for each shop.
+- **Infinity:** Facebook/Instagram URLs (still `#top` in `lib/brands.ts`).

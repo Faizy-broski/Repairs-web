@@ -21,7 +21,7 @@ export type Palette = {
   iso: [fill1: string, fill2: string, fill3: string, stroke: string];
 };
 
-export type ServiceCard = { title: string; text: string; icon: string };
+export type ServiceCard = { title: string; text: string; icon: string; service?: string }; // service: what "Learn More" preselects when the title is not a service name
 
 export type Brand = {
   id: string;
@@ -134,7 +134,7 @@ const fcl: Brand = {
     { title: "Water Damage Repair", text: "Advanced water damage recovery with high success rates. Fast turnaround guaranteed.", icon: ICON.water },
     { title: "Charging Port Fix", text: "Charging issues? We diagnose and repair all port problems efficiently.", icon: ICON.port },
     { title: "Software Issues", text: "From crashes to slow performance, our experts solve all software problems.", icon: ICON.chip },
-    { title: "Accessories Sale", text: "Quality cases, chargers, and accessories for all major brands at great prices.", icon: ICON.bag },
+    { title: "Accessories Sale", text: "Quality cases, chargers, and accessories for all major brands at great prices.", icon: ICON.bag, service: "Buy & Sell" },
   ],
   heroCards: [
     { tag: "#1 Unlocking Service in Town", title: ["Device", "Unlocking"], text: "Device unlocking services at cheap prices — unlocked phones available.", service: "Device Unlocking" },
@@ -190,7 +190,7 @@ const infinity: Brand = {
   ],
   logo: "/brands/infinity/logo.png",
   logoWhite: "/brands/infinity/logo-white.png",
-  shopImage: "/brands/infinity/shop.jpg",
+  shopImage: "/brands/infinity/shop.webp",
   shopAlt: "Infinity shopfront at 28 High Street, Dudley",
   siteUrl: "https://infinityrepairshop.co.uk",
   description:
@@ -219,7 +219,7 @@ const infinity: Brand = {
     { title: "Water Damage Restoration", text: "Dropped it in water? Bring it in fast. We clean, dry and repair liquid-damaged devices.", icon: ICON.water },
     { title: "Charging Port Repair", text: "Loose cable or no charge? We clean or replace charging ports, headphone jacks and cameras.", icon: ICON.port },
     { title: "Data Recovery", text: "Photos, contacts and files recovered from damaged or dead phones, laptops and PCs wherever possible.", icon: ICON.data },
-    { title: "Laptop, PC & Console Repair", text: "MacBooks, laptops, PCs and gaming consoles: screens, keyboards, overheating, HDMI ports and more.", icon: ICON.gamepad },
+    { title: "Laptop, PC & Console Repair", text: "MacBooks, laptops, PCs and gaming consoles: screens, keyboards, overheating, HDMI ports and more.", icon: ICON.gamepad, service: "Laptop Repair" },
   ],
   heroCards: [
     { tag: "Phones & Tablets", title: ["Device", "Unlocking"], text: "Phone and tablet unlocking services at great prices — unlocked phones available.", service: "Phone & Tablet Unlocking" },

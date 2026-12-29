@@ -25,7 +25,7 @@ export function Footer() {
         <div className="fg">
           <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <a className="flogo" href="#top"><img src={SITE.logo} alt={SITE.short} /></a>
+            <a className="flogo" href="#top"><img src={SITE.logo} alt={SITE.short} loading="lazy" decoding="async" /></a>
             <p>{SITE.short} provides expert phone, tablet and laptop repairs in {SITE.town}, including screen repairs and battery replacements. Your devices are in perfect condition with exceptional service.</p>
             <div className="fs" id="fsoc"><SocialLinks /></div>
           </div>

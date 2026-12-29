@@ -19,13 +19,13 @@ export function HowItWorks() {
         <div className="hw2" id="hw2">
           <div className="wk">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <div className="im"><img src="/img/work2.jpg" alt="Inside of an open laptop" /></div>
+            <div className="im"><img src="/img/work2.jpg" alt="Inside of an open laptop" loading="lazy" decoding="async" /></div>
             <h3>Diagnosis &amp; Consultation</h3>
             <p>We inspect your device and run a full diagnostic to find the real problem.</p>
           </div>
           <div className="wk">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <div className="im"><img src="/img/work1.jpg" alt="Technician repairing a laptop" /></div>
+            <div className="im"><img src="/img/work1.jpg" alt="Technician repairing a laptop" loading="lazy" decoding="async" /></div>
             <h3>Professional Repair &amp; Testing</h3>
             <p>Your device is repaired using quality parts, then carefully tested to ensure performance.</p>
           </div>

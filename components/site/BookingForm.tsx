@@ -76,12 +76,15 @@ export function BookingForm({ compact = false, formId = "form" }: { compact?: bo
   const closePopup = useCallback(() => setShowPopup(false), []);
   const hp = useRef<HTMLInputElement>(null);
 
-  // "Book Now" on a service card preselects that repair.
+  // "Book Now" / "Learn More" on a service, or a ?service= link, preselects that repair and says so.
+  const [picked, setPicked] = useState("");
   useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[data-service]");
-      if (a?.dataset.service && (SERVICE_TYPES as readonly string[]).includes(a.dataset.service)) setServices([a.dataset.service]);
+    const preselect = (s: string | null | undefined) => {
+      if (!s || !(SERVICE_TYPES as readonly string[]).includes(s)) return;
+      setServices([s]); setPicked(s); setStep(0); setDevice("");
     };
+    preselect(new URLSearchParams(location.search).get("service"));
+    const onClick = (e: MouseEvent) => preselect((e.target as HTMLElement).closest<HTMLAnchorElement>("a[data-service]")?.dataset.service);
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
   }, []);
@@ -147,6 +150,9 @@ export function BookingForm({ compact = false, formId = "form" }: { compact?: bo
       <div className="fhead">
         <h3>{compact ? "Get a Free Repair Quote" : "Book a Repair"}</h3>
         <p>Four quick steps. We&apos;ll get back to you with a price.</p>
+        {picked && services.includes(picked) && step < 2 && (
+          <p className="wz-pre" role="status"><b>{picked}</b> selected. Pick your device to continue.</p>
+        )}
       </div>
 
       <ol className="wz-steps" aria-label="Booking steps">

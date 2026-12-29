@@ -560,3 +560,12 @@ footer ul a{transition:color .25s,padding .25s}footer ul a:hover{color:var(--blu
 .wz-sum dt{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .wz-sum dd{margin:0;font-size:13.5px;color:var(--ink);font-weight:500;line-height:1.45}
 .wz-more{border:0;background:rgba(var(--p1-rgb),.1);color:var(--p1);font:inherit;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;cursor:pointer}
+.form .fhead p.wz-pre{margin:-4px 0 12px;padding:8px 12px;border-radius:10px;background:rgba(var(--p1-rgb),.08);color:var(--ink);font-size:13px}
+.wz-pre b{color:var(--p1)}
+/* phones: grow small text links to a comfortable tap size */
+@media(max-width:600px){
+  .sv>a,.gsum a,.mlab a{display:inline-flex;align-items:center;min-height:44px}
+  .ci a{display:inline-block;padding:9px 0}
+  .top a{display:inline-flex;align-items:center;min-height:40px}
+}
+@media(max-width:600px){footer ul a{display:inline-block;padding:8px 0}}

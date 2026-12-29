@@ -25,7 +25,7 @@ export function Process() {
           {STEPS.map((s, i) => <Step key={i} s={s} n={i + 1} />)}
           <div className="pimg" id="pimg">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/exploded.jpg" alt="Smartphone taken apart into its layers" />
+            <img src="/img/exploded.jpg" alt="Smartphone taken apart into its layers" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>

@@ -12,6 +12,9 @@ export function Reviews() {
   const pos = useRef(0); // px travelled along the rail
   const target = useRef<number | null>(null); // set by the arrows: glide here, then resume
   const hold = useRef(false); // hovered, focused or being dragged
+  // The page HTML carries each review once; the copies that make the loop seamless are added in the browser.
+  const [loop, setLoop] = useState(false);
+  useEffect(() => setLoop(true), []);
 
   const step = () => {
     const c = rail.current?.children;
@@ -24,7 +27,7 @@ export function Reviews() {
 
   useEffect(() => {
     const tr = track.current, rl = rail.current;
-    if (!tr || !rl) return;
+    if (!loop || !tr || !rl) return;
     const n = REVIEWS.length;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const SPEED = 38; // px per second
@@ -77,10 +80,10 @@ export function Reviews() {
       tr.removeEventListener("pointerdown", down);
       window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up);
     };
-  }, []);
+  }, [loop]);
 
   const card = (r: (typeof REVIEWS)[number], i: number, clone: boolean) => (
-    <div className={`rc${!clone && i === cur ? " act" : ""}`} key={`${clone ? "c" : "o"}${i}`} aria-hidden={clone || undefined}>
+    <div className={`rc${!clone && i === cur ? " act" : ""}`} key={`${clone ? "c" : "o"}${i}`} aria-hidden={clone || undefined} inert={clone || undefined}>
       <span className="qm">”</span>
       <div className="st" aria-label={`${r.stars} out of 5 stars`}>{"★".repeat(r.stars)}</div>
       <q>{r.text}</q>
@@ -109,7 +112,7 @@ export function Reviews() {
       >
         <div className="rail" ref={rail}>
           {REVIEWS.map((r, i) => card(r, i, false))}
-          {REVIEWS.map((r, i) => card(r, i, true))}
+          {loop && REVIEWS.map((r, i) => card(r, i, true))}
         </div>
       </div>
       <div className="rnav">
